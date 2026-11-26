@@ -3,3 +3,71 @@
 
 /* Scan the installed, versioned package; no sibling checkout is required. */
 @source "../../node_modules/bacurim-ui";
+
+
+.login-background-pattern {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.2) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+.login-chart-line {
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  animation: login-chart-flow 9s ease-in-out infinite;
+}
+
+.login-chart-line-2 {
+  animation-delay: 1.5s;
+  opacity: 0.6;
+}
+
+.login-chart-line-3 {
+  animation-delay: 3s;
+  opacity: 0.5;
+}
+
+@keyframes login-chart-flow {
+  0% {
+    stroke-dashoffset: 1600;
+    opacity: 0;
+  }
+
+  10% {
+    stroke-dashoffset: 1600;
+    opacity: 0;
+  }
+
+  45% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  65% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  85% {
+    stroke-dashoffset: -1600;
+    opacity: 0;
+  }
+
+  100% {
+    stroke-dashoffset: -1600;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-chart-line {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
