@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           repository: mamura/bacurim-api
-          ref: bf1aa1d165585817be9da11c8e31ce0f91265adc
+          ref: db625e576b26c675299f06a0c9fb0fe406631d59
           path: .e2e-api
           persist-credentials: false
       - name: Set up Node.js
@@ -54,7 +54,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: web-m1-e2e
+          name: web-m2-e2e
           path: |
             playwright-report/
             test-results/
