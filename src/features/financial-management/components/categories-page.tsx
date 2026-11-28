@@ -1,9 +1,9 @@
 "use client";
+import { categoryPath } from "@shared/financial/categories";
 import type {
   EconomicNature,
   ResourceStatus,
 } from "@shared/financial/contracts";
-import { categoryPath } from "@shared/financial/categories";
 import {
   allCategories,
   useFinancialQuery,
@@ -11,21 +11,22 @@ import {
 import { natureLabels } from "@shared/financial/values";
 import { PageContent } from "@shared/ui/page-content";
 import { Button } from "bacurim-ui";
-import { StatusAction } from "./status-action";
-import { CategoryInitialization } from "./category-initialization";
+import { useCallback, useState } from "react";
+
 import { CategoryEditor } from "./category-editor";
 import { CategoryForm } from "./category-form";
-import { useCallback, useState } from "react";
-import { FinancialWorkspace, useWorkspace } from "./workspace";
+import { CategoryInitialization } from "./category-initialization";
 import {
   Empty,
   Failure,
-  Loading,
   FinancialTable,
-  TableRow,
-  TableCell,
+  Loading,
   SelectField,
+  TableCell,
+  TableRow,
 } from "./presentation";
+import { StatusAction } from "./status-action";
+import { FinancialWorkspace, useWorkspace } from "./workspace";
 export function CategoriesPage() {
   return (
     <FinancialWorkspace>

@@ -9,7 +9,8 @@ import {
   natureLabels,
 } from "@shared/financial/values";
 import Link from "next/link";
-import { FinancialTable, TableRow, TableCell, linkStyle } from "./presentation";
+
+import { FinancialTable, linkStyle, TableCell, TableRow } from "./presentation";
 import { useWorkspace } from "./workspace";
 export function CommitmentTable({
   items,

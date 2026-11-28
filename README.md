@@ -258,3 +258,7 @@ Acesse [Entrar no Bacurim](http://bacurim.mamura.test/login) com uma identidade 
 Consulte [o roteiro de validação](docs/web-m1-validation.md), [os contratos de autenticação](docs/authentication.md) e [os testes com API real](docs/end-to-end.md). O ambiente E2E tem contas próprias em banco descartável; nenhuma conta foi adicionada ao ambiente de desenvolvimento.
 
 A qualidade local usa npm run check. A suíte integrada usa npm run e2e:up, npm run test:e2e e npm run e2e:down. GitHub Actions executa Quality e Integrated experience separadamente, sem dependências de serviços locais.
+
+## WEB-M2 — Financial Management
+
+Contas, categorias, receitas/custos/despesas por competência, contas a receber e a pagar estão disponíveis no menu Financeiro da organização ativa. Consulte [a entrega WEB-M2](docs/web-m2-release.md) e [os contratos financeiros](docs/financial-management.md). Nenhum compromisso previsto é apresentado como caixa realizado.

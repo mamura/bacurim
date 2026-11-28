@@ -1,6 +1,7 @@
+import type { FinancialCommitment } from "@shared/financial/contracts";
 import { render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
-import type { FinancialCommitment } from "@shared/financial/contracts";
+
 import { CommitmentTable } from "../../src/features/financial-management/components/commitment-table";
 vi.mock("../../src/features/financial-management/components/workspace", () => ({
   useWorkspace: () => ({ base: "/app/organizations/org/financial" }),

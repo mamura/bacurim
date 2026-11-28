@@ -12,7 +12,7 @@ test("valida campos e permite mostrar a senha sem enviá-la", async () => {
   expect(screen.getByLabelText("E-mail")).toHaveFocus();
   expect(screen.getByText("Informe sua senha.")).toBeInTheDocument();
   await user.type(screen.getByLabelText("Senha"), " senha com espaços ");
-  await user.click(screen.getByRole("button", { name: "Mostrar senha" }));
+  await user.click(screen.getAllByRole("button", { name: "Mostrar senha" })[0]);
   expect(screen.getByLabelText("Senha")).toHaveAttribute("type", "text");
   expect(authenticate).not.toHaveBeenCalled();
 });

@@ -93,7 +93,10 @@ test("falha de rede no logout exige revalidação sem confirmar encerramento", a
   await page.route(API + "/api/v1/auth/logout", (route) =>
     route.abort("connectionfailed"),
   );
-  await page.getByRole("button", { name: "Sair", exact: true }).click();
+  await page.getByRole("button", { name: "Minha conta", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Sair da aplicação", exact: true })
+    .click();
   await expect(
     page.getByRole("button", { name: "Tentar novamente" }),
   ).toBeVisible();

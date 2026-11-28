@@ -8,8 +8,9 @@ import {
 import { PageContent } from "@shared/ui/page-content";
 import Link from "next/link";
 import { useCallback, useState } from "react";
+
 import { CommitmentTable } from "./commitment-table";
-import { Empty, Failure, Loading, Pagination, linkStyle } from "./presentation";
+import { Empty, Failure, linkStyle, Loading, Pagination } from "./presentation";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 export function EventDetailPage({ id }: { id: string }) {
   return (

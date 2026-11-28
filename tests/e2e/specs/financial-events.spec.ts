@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { apiRequest, expectHome, fixtures, login } from "../helpers";
+
 import {
   FINANCIAL,
   FINANCIAL_UI,
   financialPage,
   seedFinancial,
 } from "../financial-helpers";
+import { apiRequest, expectHome, fixtures, login } from "../helpers";
 test.beforeEach(() => fixtures());
 for (const [nature, label, category] of [
   ["income", "receita", "Receitas"],

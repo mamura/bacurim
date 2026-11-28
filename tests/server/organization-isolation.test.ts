@@ -99,3 +99,19 @@ test("resposta em trânsito de um escopo encerrado não entrega dados após reat
   await assertion;
   scope.close();
 });
+
+test("404 de recurso financeiro não reinicia resolução empresarial", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue(new Response(null, { status: 404 })),
+  );
+  const revalidate = vi.fn();
+  await expect(
+    new OrganizationRequestScope("org-1", revalidate).request(
+      "economic-events/absent",
+      {},
+      "resource",
+    ),
+  ).rejects.toMatchObject({ status: 404 });
+  expect(revalidate).not.toHaveBeenCalled();
+});

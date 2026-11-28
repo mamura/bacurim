@@ -17,9 +17,7 @@ export function ApplicationHeader({
 }) {
   const { active } = useActiveOrganization();
 
-  const homeHref = active
-    ? organizationPath(active.public_id)
-    : "/app";
+  const homeHref = active ? organizationPath(active.public_id) : "/app";
 
   return (
     <header className="grid min-h-[72px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 border-b border-slate-200/80 bg-white px-4 py-3 shadow-sm sm:px-6 lg:flex">

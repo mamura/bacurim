@@ -7,6 +7,7 @@ export const metadata = { title: "Entrar | Bacurim" };
 export default function LoginPage() {
   return (
     <Card className="border-0 shadow-xl rounded-sm">
+      <h1 className="sr-only">Entrar no Bacurim</h1>
       <CardHeader className="items-center pb-6">
         {/* Logo */}
         <div className="font-heading text-2x1 font-bold text-primary">
@@ -43,7 +44,7 @@ export default function LoginPage() {
                 Ambiente Seguro
               </p>
 
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-text-primary">
                 Acesso restrito a usuários autorizados.
               </p>
             </div>

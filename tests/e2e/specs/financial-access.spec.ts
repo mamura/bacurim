@@ -1,18 +1,12 @@
 import { expect, test } from "@playwright/test";
-import {
-  apiRequest,
-  expectHome,
-  fixtures,
-  login,
-  ORG_A,
-  ORG_B,
-} from "../helpers";
+
 import {
   FINANCIAL,
   FINANCIAL_UI,
   financialPage,
   seedFinancial,
 } from "../financial-helpers";
+import { apiRequest, expectHome, fixtures, login, ORG_B } from "../helpers";
 test.beforeEach(() => fixtures());
 for (const role of ["owner", "admin", "member", "viewer"]) {
   test(
@@ -158,4 +152,18 @@ test("histórico bloqueado não oferece formulário de edição", async ({
   await expect(page.getByRole("button", { name: "Salvar evento" })).toHaveCount(
     0,
   );
+});
+
+test("recurso ausente apresenta erro estável sem expor dados ou reiniciar contexto", async ({
+  page,
+}) => {
+  await login(page);
+  await expectHome(page);
+  await financialPage(page, "/events/90000000-0000-4000-8000-000000000000");
+  await expect(
+    page.getByText("O recurso solicitado não foi encontrado.", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Recarregar dados" }),
+  ).toBeVisible();
 });

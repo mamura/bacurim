@@ -1,13 +1,14 @@
 import { expect, test } from "vitest";
+
+import {
+  eventPayload,
+  initialEventValues,
+  validateEvent,
+} from "../../src/features/financial-management/model/event-form";
 import type {
   EconomicEvent,
   FinancialCategory,
 } from "../../src/shared/financial/contracts";
-import {
-  initialEventValues,
-  validateEvent,
-  eventPayload,
-} from "../../src/features/financial-management/model/event-form";
 const category = {
   public_id: "cat",
   status: "active",

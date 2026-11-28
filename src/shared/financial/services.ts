@@ -1,10 +1,11 @@
-import { ApiError } from "@shared/http";
 import type {
   ApiPaginatedCollection,
   ApiResource,
   HttpRequestOptions,
 } from "@shared/http";
+import { ApiError } from "@shared/http";
 import type { OrganizationRequestScope } from "@shared/organizations/request-scope";
+
 import type {
   AccountInput,
   AccountUpdate,
@@ -133,7 +134,11 @@ export function createFinancialServices(
     path: string,
     options?: HttpRequestOptions,
   ) {
-    const response = await scope.request<ApiResource<unknown>>(path, options);
+    const response = await scope.request<ApiResource<unknown>>(
+      path,
+      options,
+      "resource",
+    );
     return readResource<T>(resource, response.data?.data);
   }
   async function list<T>(
@@ -142,10 +147,14 @@ export function createFinancialServices(
     path: string = resource,
     signal?: AbortSignal,
   ) {
-    const response = await scope.request<unknown>(path, {
-      query: { ...query },
-      signal,
-    });
+    const response = await scope.request<unknown>(
+      path,
+      {
+        query: { ...query },
+        signal,
+      },
+      "resource",
+    );
     return readCollection<T>(resource, response.data);
   }
   const accounts = {

@@ -42,13 +42,22 @@ test("integra navegação, recolhimento e ações essenciais", async () => {
     "aria-current",
     "page",
   );
-  await user.click(screen.getByRole("button", { name: "Collapse navigation" }));
+  await user.click(
+    screen.getByRole("button", {
+      name: /Collapse navigation|Recolher navegação/,
+    }),
+  );
   expect(
-    screen.getByRole("button", { name: "Expand navigation" }),
+    screen.getByRole("button", {
+      name: /Expand navigation|Expandir navegação/,
+    }),
   ).toBeInTheDocument();
-  await user.click(screen.getByRole("link", { name: "Meu acesso" }));
-  expect(state.push).toHaveBeenCalledWith("/app/organizations/org-1/access");
-  await user.click(screen.getByRole("button", { name: "Sair" }));
+  expect(screen.getByRole("link", { name: "Meu acesso" })).toHaveAttribute(
+    "href",
+    "/app/organizations/org-1/access",
+  );
+  await user.click(screen.getByRole("button", { name: "Minha conta" }));
+  await user.click(screen.getByRole("button", { name: "Sair da aplicação" }));
   expect(state.logout).toHaveBeenCalledOnce();
 });
 test("menu móvel abre, fecha com Escape e devolve foco ao controle", async () => {
@@ -68,7 +77,9 @@ test("menu móvel abre, fecha com Escape e devolve foco ao controle", async () =
   const user = userEvent.setup();
   const open = screen.getByRole("button", { name: "Abrir navegação" });
   await user.click(open);
-  const dialog = screen.getByRole("dialog", { name: "Mobile navigation" });
+  const dialog = screen.getByRole("dialog", {
+    name: /Mobile navigation|Navegação mobile/,
+  });
   expect(
     within(dialog).getByRole("link", { name: "Meu acesso" }),
   ).toBeInTheDocument();

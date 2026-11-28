@@ -1,6 +1,9 @@
 export default function LoginBackground() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
       {/* Pontilhado */}
       <div className="login-background-pattern absolute inset-0" />
 

@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+
 import { FinancialQueryStore } from "../../src/shared/financial/query-store";
 test("limpa dados e descarta resposta antiga na troca ou logout", async () => {
   let resolve!: (s: string) => void;

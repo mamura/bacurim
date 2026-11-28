@@ -3,14 +3,15 @@ import type { ResourceStatus } from "@shared/financial/contracts";
 import {
   Button,
   Dialog,
-  DialogTrigger,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogDescription,
   DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
 } from "bacurim-ui";
 import { useState } from "react";
+
 import { useMutation } from "../hooks/use-mutation";
 import { Failure } from "./presentation";
 export function StatusAction({

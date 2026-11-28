@@ -5,6 +5,7 @@ import {
 } from "@shared/financial/use-financial";
 import { PageContent } from "@shared/ui/page-content";
 import { useCallback } from "react";
+
 import { EventForm } from "./event-form";
 import { Failure, Loading } from "./presentation";
 import { FinancialWorkspace, useWorkspace } from "./workspace";

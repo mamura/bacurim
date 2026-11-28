@@ -4,7 +4,6 @@
 /* Scan the installed, versioned package; no sibling checkout is required. */
 @source "../../node_modules/bacurim-ui";
 
-
 .login-background-pattern {
   background-image: radial-gradient(
     rgba(255, 255, 255, 0.2) 1px,

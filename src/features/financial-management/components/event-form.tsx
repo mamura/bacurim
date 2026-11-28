@@ -1,25 +1,26 @@
 "use client";
+import { categoryPath } from "@shared/financial/categories";
 import type {
+  EconomicEvent,
   EconomicNature,
   EventInput,
   EventUpdate,
-  EconomicEvent,
   FinancialCategory,
 } from "@shared/financial/contracts";
 import { natureLabels } from "@shared/financial/values";
-import { categoryPath } from "@shared/financial/categories";
 import { Button } from "bacurim-ui";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
 import { useMutation } from "../hooks/use-mutation";
 import type { EventFormValues } from "../model/event-form";
 import {
+  eventPayload,
   initialEventValues,
   validateEvent,
-  eventPayload,
 } from "../model/event-form";
-import { Failure, Field, SelectField, linkStyle } from "./presentation";
+import { Failure, Field, linkStyle, SelectField } from "./presentation";
 import { useWorkspace } from "./workspace";
 export function EventForm({
   categories,
@@ -36,6 +37,10 @@ export function EventForm({
   const [errors, setErrors] = useState<
     Partial<Record<keyof EventFormValues, string>>
   >({});
+  useEffect(() => {
+    if (Object.keys(errors).length)
+      document.getElementById("event-errors")?.focus();
+  }, [errors]);
   const mutation = useMutation(() =>
     router.push(
       base + "/events" + (event ? "/" + event.public_id : "?saved=1"),
@@ -62,7 +67,6 @@ export function EventForm({
         const found = validateEvent(values, categories, event);
         setErrors(found);
         if (Object.keys(found).length) {
-          document.getElementById("event-errors")?.focus();
           return;
         }
         if (canWrite)

@@ -1,9 +1,11 @@
 "use client";
+import { useAccess } from "@shared/access/use-access";
 import { useActiveOrganization } from "@shared/organizations/active-organization";
 import { organizationPath } from "@shared/organizations/resolution";
 import { PageContent } from "@shared/ui/page-content";
 import { Card, CardContent } from "bacurim-ui";
 import Link from "next/link";
+
 import { linkStyle } from "./presentation";
 export const financialLinks = [
   {
@@ -53,6 +55,7 @@ export const financialLinks = [
 ];
 export function FinancialHome() {
   const { active } = useActiveOrganization();
+  const access = useAccess();
   if (!active) return null;
   const base = organizationPath(active.public_id) + "/financial";
   return (
@@ -61,18 +64,24 @@ export function FinancialHome() {
       description="Organize receitas, custos e despesas por competência. Acompanhe os compromissos sem confundir previsões com movimentações de caixa."
     >
       <div className="grid gap-5 md:grid-cols-2">
-        {financialLinks.map((item) => (
-          <Card key={item.path}>
-            <CardContent className="space-y-3 p-6">
-              <h2 className="heading-md">
-                <Link href={base + "/" + item.path} className={linkStyle}>
-                  {item.title}
-                </Link>
-              </h2>
-              <p>{item.description}</p>
-            </CardContent>
-          </Card>
-        ))}
+        {financialLinks
+          .filter(
+            (item) =>
+              !item.path.startsWith("events/new") ||
+              access.allows("financial.write"),
+          )
+          .map((item) => (
+            <Card key={item.path}>
+              <CardContent className="space-y-3 p-6">
+                <h2 className="heading-md">
+                  <Link href={base + "/" + item.path} className={linkStyle}>
+                    {item.title}
+                  </Link>
+                </h2>
+                <p>{item.description}</p>
+              </CardContent>
+            </Card>
+          ))}
       </div>
     </PageContent>
   );

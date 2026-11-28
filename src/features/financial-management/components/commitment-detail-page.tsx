@@ -8,7 +8,8 @@ import {
 import { PageContent } from "@shared/ui/page-content";
 import Link from "next/link";
 import { useCallback } from "react";
-import { Failure, Loading, linkStyle } from "./presentation";
+
+import { Failure, linkStyle, Loading } from "./presentation";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 export function CommitmentDetailPage({ id }: { id: string }) {
   return (

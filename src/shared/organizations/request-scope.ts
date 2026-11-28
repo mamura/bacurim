@@ -13,7 +13,11 @@ export class OrganizationRequestScope {
     if (this.controller.signal.aborted) this.controller = new AbortController();
   };
   close = () => this.controller.abort();
-  async request<T>(path: string, options: HttpRequestOptions = {}) {
+  async request<T>(
+    path: string,
+    options: HttpRequestOptions = {},
+    notFound: "resource" | "context" = "context",
+  ) {
     const scopeSignal = this.controller.signal;
     if (scopeSignal.aborted) throw new ApiError("cancelled");
     const signal = options.signal
@@ -31,7 +35,11 @@ export class OrganizationRequestScope {
       return response;
     } catch (error) {
       if (scopeSignal.aborted) throw new ApiError("cancelled");
-      if (error instanceof ApiError && [403, 404].includes(error.status ?? 0))
+      if (
+        error instanceof ApiError &&
+        (error.status === 403 ||
+          (error.status === 404 && notFound === "context"))
+      )
         this.onUnavailable();
       throw error;
     }

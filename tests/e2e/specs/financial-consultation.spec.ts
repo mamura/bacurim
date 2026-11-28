@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { apiRequest, expectHome, fixtures, login } from "../helpers";
+
 import { FINANCIAL, financialPage, seedFinancial } from "../financial-helpers";
+import { apiRequest, expectHome, fixtures, login } from "../helpers";
 test.beforeEach(() => fixtures());
 test("filtros de competência e natureza permanecem na URL", async ({
   page,

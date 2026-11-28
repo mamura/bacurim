@@ -27,7 +27,10 @@ test("contrato real: CSRF, cookies, identidade, organizações e logout", async 
     name: "Empresa Alfa",
     role: "owner",
   });
-  await page.getByRole("button", { name: "Sair", exact: true }).click();
+  await page.getByRole("button", { name: "Minha conta", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Sair da aplicação", exact: true })
+    .click();
   await expect(page).toHaveURL(/\/login/);
   expect((await apiRequest(context, "/api/v1/auth/me")).status()).toBe(401);
 });

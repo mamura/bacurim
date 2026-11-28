@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { apiRequest, fixtures, login, expectHome } from "../helpers";
+
 import { FINANCIAL, financialPage } from "../financial-helpers";
+import { apiRequest, expectHome, fixtures, login } from "../helpers";
 test.beforeEach(() => fixtures());
 test("gerencia conta, edição e desativação sem excluir histórico", async ({
   page,
@@ -86,11 +87,9 @@ test("inicializa, cria, renomeia e reorganiza categorias preservando UUID", asyn
   await page.getByRole("button", { name: "Desativar Serviços" }).click();
   await page.getByRole("button", { name: "Confirmar desativar" }).click();
   await expect(
-    page
-      .getByRole("row")
-      .filter({
-        has: page.getByRole("cell", { name: "Serviços", exact: true }),
-      }),
+    page.getByRole("row").filter({
+      has: page.getByRole("cell", { name: "Serviços", exact: true }),
+    }),
   ).toContainText("Inativa");
   const updated = await (
     await apiRequest(page.context(), FINANCIAL + "/financial-categories/" + id)

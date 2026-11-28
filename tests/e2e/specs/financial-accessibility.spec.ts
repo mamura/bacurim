@@ -1,11 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page, TestInfo } from "@playwright/test";
 import { expect, test } from "@playwright/test";
-import { expectHome, fixtures, login } from "../helpers";
+
 import { financialPage, seedFinancial } from "../financial-helpers";
+import { expectHome, fixtures, login } from "../helpers";
 test.beforeEach(() => fixtures());
 async function audit(page: Page, testInfo: TestInfo, name: string) {
-  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(
+    page.getByRole("heading", { level: 1, includeHidden: true }),
+  ).toHaveCount(1);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,

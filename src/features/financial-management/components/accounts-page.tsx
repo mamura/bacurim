@@ -4,20 +4,21 @@ import { useFinancialQuery } from "@shared/financial/use-financial";
 import { accountTypeLabels } from "@shared/financial/values";
 import { PageContent } from "@shared/ui/page-content";
 import { Button } from "bacurim-ui";
-import { StatusAction } from "./status-action";
+import { useCallback, useState } from "react";
+
 import { AccountEditor } from "./account-editor";
 import { AccountForm } from "./account-form";
-import { useCallback, useState } from "react";
 import {
   Empty,
   Failure,
-  Loading,
   FinancialTable,
-  TableRow,
-  TableCell,
-  SelectField,
+  Loading,
   Pagination,
+  SelectField,
+  TableCell,
+  TableRow,
 } from "./presentation";
+import { StatusAction } from "./status-action";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 export function AccountsPage() {
   return (

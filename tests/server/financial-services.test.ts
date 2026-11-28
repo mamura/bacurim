@@ -1,4 +1,5 @@
 import { expect, test, vi } from "vitest";
+
 import {
   createFinancialServices,
   readResource,
@@ -19,6 +20,7 @@ test("serviços preservam escopo, versão, filtros e não repetem mutações", a
   expect(request).toHaveBeenCalledWith(
     "financial-accounts/" + account.public_id,
     { method: "PATCH", body: { name: "Banco", version: 1 }, retries: 0 },
+    "resource",
   );
   request.mockResolvedValue({
     data: {
@@ -37,6 +39,7 @@ test("serviços preservam escopo, versão, filtros e não repetem mutações", a
     expect.objectContaining({
       query: { page: 2, "filter[status]": "inactive", sort: "-name" },
     }),
+    "resource",
   );
 });
 test("respostas incompatíveis falham fechadas", () => {

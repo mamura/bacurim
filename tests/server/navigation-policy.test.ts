@@ -14,6 +14,7 @@ test.each(["owner", "admin", "member", "viewer"] as const)(
       membership_public_id: "m1",
     };
     expect(navigationForOrganization(org).map((item) => item.id)).toEqual([
+      "financial",
       "home",
       "access",
     ]);

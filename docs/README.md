@@ -42,3 +42,8 @@ Comece pelo [README](../README.md) para requisitos, instalação, ambiente, Trae
 As prévias /dev/ui, /dev/architecture e /dev/http servem para validação técnica em desenvolvimento e retornam 404 por padrão em produção. Não representam funcionalidades financeiras ou autenticação implementadas.
 
 Atualize a documentação na mesma issue que alterar um contrato, comando ou decisão. Preserve a distinção entre comportamento implementado e capacidades futuras.
+
+## Gerenciamento financeiro (WEB-M2)
+
+- [Contratos, arquitetura e interfaces financeiras](financial-management.md)
+- [Entrega, uso, validação e limites WEB-M2](web-m2-release.md)

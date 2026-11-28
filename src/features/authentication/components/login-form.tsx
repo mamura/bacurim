@@ -7,13 +7,13 @@ import {
   Button,
   Input,
 } from "bacurim-ui";
+import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import type { FormEvent } from "react";
 import { useId, useRef, useState } from "react";
 
 import { loginErrorMessage } from "../model/login-error";
 import type { LoginInput } from "../model/login-validation";
 import { validateLogin } from "../model/login-validation";
-import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 
 export function LoginForm({
   authenticate,
@@ -22,17 +22,17 @@ export function LoginForm({
   authenticate?: (input: LoginInput) => Promise<void>;
   onSuccess?: () => void;
 }) {
-  const id                  = useId();
-  const busy                = useRef(false);
+  const id = useId();
+  const busy = useRef(false);
   const [values, setValues] = useState<LoginInput>({ email: "", password: "" });
   const [errors, setErrors] = useState<
     Partial<Record<keyof LoginInput, string>>
   >({});
-  const [failure, setFailure]           = useState("");
-  const [pending, setPending]           = useState(false);
+  const [failure, setFailure] = useState("");
+  const [pending, setPending] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const emailRef                        = useRef<HTMLInputElement>(null);
-  const passwordRef                     = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -88,7 +88,10 @@ export function LoginForm({
         </label>
 
         <div className="relative">
-          <Mail aria-hidden="true" className="absolute left-3 z-10 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Mail
+            aria-hidden="true"
+            className="absolute left-3 z-10 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          />
           <Input
             ref={emailRef}
             id={id + "-email"}
@@ -122,7 +125,10 @@ export function LoginForm({
         </label>
 
         <div className="relative">
-          <LockKeyhole aria-hidden="true" className="absolute left-3 z-10 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <LockKeyhole
+            aria-hidden="true"
+            className="absolute left-3 z-10 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          />
 
           <Input
             ref={passwordRef}
@@ -185,13 +191,14 @@ export function LoginForm({
         className="w-full"
         disabled={pending || !authenticate}
       >
-        {pending ?
-          "Entrando..." :
+        {pending ? (
+          "Entrando..."
+        ) : (
           <>
             Entrar
             <ArrowRight aria-hidden="true" className="ml-2 size-4" />
           </>
-        }
+        )}
       </Button>
 
       <p role="status" className="sr-only">

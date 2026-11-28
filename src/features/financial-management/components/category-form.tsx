@@ -1,12 +1,13 @@
 "use client";
+import { allowedParents, categoryPath } from "@shared/financial/categories";
 import type {
   EconomicNature,
   FinancialCategory,
 } from "@shared/financial/contracts";
-import { allowedParents, categoryPath } from "@shared/financial/categories";
 import { natureLabels } from "@shared/financial/values";
 import { Button } from "bacurim-ui";
 import { useState } from "react";
+
 import { useMutation } from "../hooks/use-mutation";
 import { Failure, Field, SelectField } from "./presentation";
 import { useWorkspace } from "./workspace";

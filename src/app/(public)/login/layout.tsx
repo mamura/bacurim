@@ -1,4 +1,4 @@
-import LoginBackground from "@/features/authentication/components/login-background";
+import { LoginBackground } from "@features/authentication";
 import type { ReactNode } from "react";
 
 export default function LoginLayout({ children }: { children: ReactNode }) {
@@ -6,9 +6,7 @@ export default function LoginLayout({ children }: { children: ReactNode }) {
     <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-primary px-4 py-8">
       <LoginBackground />
 
-      <div className="relative z-10 w-full max-w-md">
-        {children}
-      </div>
+      <div className="relative z-10 w-full max-w-md">{children}</div>
     </main>
   );
 }

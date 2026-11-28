@@ -1,11 +1,12 @@
 import { expect, test, vi } from "vitest";
+
 import {
   allowedParents,
   categoryPath,
 } from "../../src/shared/financial/categories";
 import type { FinancialCategory } from "../../src/shared/financial/contracts";
-import { allCategories } from "../../src/shared/financial/use-financial";
 import type { FinancialServices } from "../../src/shared/financial/services";
+import { allCategories } from "../../src/shared/financial/use-financial";
 const category = (
   id: string,
   parent: string | null = null,

@@ -7,7 +7,7 @@ import { ApplicationHeader } from "./application-header";
 import { ApplicationNavigation } from "./application-navigation";
 
 export function ApplicationShell({ children }: { children: ReactNode }) {
-  const [collapsed, setCollapsed]   = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {

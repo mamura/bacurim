@@ -7,15 +7,16 @@ import { useFinancialQuery } from "@shared/financial/use-financial";
 import { PageContent } from "@shared/ui/page-content";
 import { Button } from "bacurim-ui";
 import { useCallback, useState } from "react";
+
 import { useFinancialFilters } from "../hooks/use-financial-filters";
 import { CommitmentTable } from "./commitment-table";
 import {
   Empty,
   Failure,
-  Loading,
-  SelectField,
   Field,
+  Loading,
   Pagination,
+  SelectField,
 } from "./presentation";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 export function CommitmentsPage({ nature }: { nature: CommitmentNature }) {

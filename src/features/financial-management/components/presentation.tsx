@@ -4,15 +4,15 @@ import {
   Button,
   Input,
   Table,
-  TableHeader,
   TableBody,
-  TableRow,
-  TableHead,
   TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "bacurim-ui";
 import type {
-  ReactNode,
   InputHTMLAttributes,
+  ReactNode,
   SelectHTMLAttributes,
 } from "react";
 import { useId } from "react";
@@ -168,7 +168,7 @@ export function FinancialTable({
         <TableHeader>
           <TableRow>
             {headers.map((h) => (
-              <TableHead key={h} scope="col">
+              <TableHead key={h} scope="col" className="text-text-primary">
                 {h}
               </TableHead>
             ))}
@@ -179,7 +179,7 @@ export function FinancialTable({
     </div>
   );
 }
-export { TableRow, TableCell };
+export { TableCell, TableRow };
 export function Pagination({
   page,
   last,

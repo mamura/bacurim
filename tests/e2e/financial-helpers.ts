@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import { expect } from "@playwright/test";
+
 import { apiRequest, ORG_A } from "./helpers";
 export const FINANCIAL = "/api/v1/organizations/" + ORG_A;
 export const FINANCIAL_UI = "/app/organizations/" + ORG_A + "/financial";

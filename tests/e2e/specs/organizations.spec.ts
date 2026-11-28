@@ -42,6 +42,7 @@ test("consultor seleciona, restaura e alterna empresas com papéis diferentes", 
   await expect(page.getByText("Leitor", { exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByText("Leitor", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Minha conta", exact: true }).click();
   await page.getByRole("button", { name: "Trocar empresa" }).click();
   await page.getByRole("button", { name: "Acessar Empresa Beta" }).click();
   await expectHome(page);

@@ -13,18 +13,19 @@ import { PageContent } from "@shared/ui/page-content";
 import { Button } from "bacurim-ui";
 import Link from "next/link";
 import { useCallback, useState } from "react";
+
 import { useFinancialFilters } from "../hooks/use-financial-filters";
 import {
   Empty,
   Failure,
-  Loading,
-  FinancialTable,
-  TableRow,
-  TableCell,
-  SelectField,
   Field,
-  Pagination,
+  FinancialTable,
   linkStyle,
+  Loading,
+  Pagination,
+  SelectField,
+  TableCell,
+  TableRow,
 } from "./presentation";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 export function EventsPage() {

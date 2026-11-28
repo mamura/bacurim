@@ -2,6 +2,7 @@
 import type { FinancialCategory } from "@shared/financial/contracts";
 import { useFinancialQuery } from "@shared/financial/use-financial";
 import { useCallback } from "react";
+
 import { CategoryForm } from "./category-form";
 import { Failure, Loading } from "./presentation";
 import { useWorkspace } from "./workspace";
