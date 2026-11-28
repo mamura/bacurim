@@ -11,6 +11,7 @@ import {
 import { natureLabels } from "@shared/financial/values";
 import { PageContent } from "@shared/ui/page-content";
 import { Button } from "bacurim-ui";
+import { CategoryEditor } from "./category-editor";
 import { CategoryForm } from "./category-form";
 import { useCallback, useState } from "react";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
@@ -32,6 +33,7 @@ export function CategoriesPage() {
 }
 function CategoriesContent() {
   const { api, canWrite } = useWorkspace();
+  const [editing, setEditing] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [notice, setNotice] = useState("");
   const load = useCallback(
@@ -61,13 +63,35 @@ function CategoriesContent() {
       actions={
         canWrite &&
         state.status === "ready" && (
-          <Button onClick={() => setCreating(true)}>Nova categoria</Button>
+          <Button
+            onClick={() => {
+              setEditing(null);
+              setCreating(true);
+            }}
+          >
+            Nova categoria
+          </Button>
         )
       }
       title="Categorias financeiras"
       description="Classifique receitas, custos e despesas. Categorias inativas continuam identificáveis no histórico."
     >
       {notice && <p role="status">{notice}</p>}
+      {editing && state.status === "ready" && (
+        <CategoryEditor
+          id={editing}
+          categories={state.data}
+          onDone={() => {
+            setEditing(null);
+            setNotice("Categoria atualizada com sucesso.");
+            void state.reload();
+          }}
+          onCancel={() => {
+            setEditing(null);
+            void state.reload();
+          }}
+        />
+      )}
       {creating && state.status === "ready" && (
         <CategoryForm
           categories={state.data}
@@ -114,7 +138,13 @@ function CategoriesContent() {
       ) : (
         <FinancialTable
           caption="Categorias financeiras"
-          headers={["Categoria e hierarquia", "Natureza", "Estado", "Origem"]}
+          headers={[
+            "Categoria e hierarquia",
+            "Natureza",
+            "Estado",
+            "Origem",
+            "Ações",
+          ]}
         >
           {categories.map((c) => (
             <TableRow key={c.public_id}>
@@ -125,6 +155,19 @@ function CategoriesContent() {
               </TableCell>
               <TableCell>
                 {c.is_default ? "Estrutura inicial" : "Personalizada"}
+              </TableCell>
+              <TableCell>
+                {canWrite && (
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setCreating(false);
+                      setEditing(c.public_id);
+                    }}
+                  >
+                    Editar <span className="sr-only">{c.name}</span>
+                  </Button>
+                )}
               </TableCell>
             </TableRow>
           ))}

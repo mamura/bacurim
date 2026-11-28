@@ -39,13 +39,11 @@ test("exibe contas inativas sem saldo inventado e permite cadastro confirmado", 
   const user = userEvent.setup();
   render(<AccountsPage />);
   expect(
-    await screen.findByRole("cell", { name: "Caixa principal", exact: true }),
+    await screen.findByRole("cell", { name: "Caixa principal" }),
   ).toBeInTheDocument();
   expect(screen.getByText("Inativa")).toBeInTheDocument();
   expect(screen.queryByText("R$ 0,00")).not.toBeInTheDocument();
-  await user.click(
-    screen.getByRole("button", { name: "Nova conta", exact: true }),
-  );
+  await user.click(screen.getByRole("button", { name: "Nova conta" }));
   await user.type(screen.getByLabelText("Nome da conta"), "Banco");
   await user.click(screen.getByRole("button", { name: "Salvar conta" }));
   await waitFor(() =>
@@ -58,7 +56,7 @@ test("exibe contas inativas sem saldo inventado e permite cadastro confirmado", 
 test("viewer não recebe controles de escrita", async () => {
   mocks.canWrite = false;
   render(<AccountsPage />);
-  await screen.findByRole("cell", { name: "Caixa principal", exact: true });
+  await screen.findByRole("cell", { name: "Caixa principal" });
   expect(
     screen.queryByRole("button", { name: "Nova conta" }),
   ).not.toBeInTheDocument();
