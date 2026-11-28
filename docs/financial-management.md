@@ -25,3 +25,7 @@ A consulta percorre todas as páginas status=all antes de representar os caminho
 ## Registro econômico — UX (#104)
 
 Uma única submissão cria evento e compromisso inicial atomicamente no backend. Formulário separa descrição, natureza, valor BRL, categoria ativa, data de competência e vencimento. Nenhuma data deriva automaticamente da outra. Sem seleção de conta ou indicação de realizado. Edição usa editable/version; natureza é imutável, e múltiplos compromissos permitem somente descrição/competência/classificação sem redistribuição. Referência antiga a categoria inativa permanece visível e é omitida do PATCH quando inalterada.
+
+## Integração dos formulários (#108)
+
+Criação envia POST /economic-events com um commitment na mesma operação. Nunca encadeia uma segunda escrita ou tenta novamente automaticamente após timeout. Edição lê snapshot individual, envia PATCH/version e omite natureza/autoria/origem/organização. Mudanças de competência não alteram vencimento. Erros de integridade recebem mensagens próprias; 409 bloqueia nova submissão até descarte e recarga. Revogação/sessão usam os mecanismos compartilhados; o escopo fecha requisições pendentes e desmonta o estado privado.

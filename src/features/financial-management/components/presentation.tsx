@@ -20,6 +20,23 @@ export const linkStyle =
   "font-medium text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-primary";
 export function financialError(error: unknown): string {
   if (error instanceof ApiError) {
+    const conflicts: Record<string, string> = {
+      "financial.concurrent_update":
+        "Este registro foi alterado em outra sessão. Descarte as alterações e recarregue antes de editar novamente.",
+      "financial.history_locked":
+        "O histórico deste evento está protegido. Consulte os dados atuais antes de continuar.",
+      "financial.category_inactive":
+        "A categoria está inativa. Recarregue e selecione uma categoria ativa.",
+      "financial.category_nature":
+        "A natureza da categoria é incompatível com este registro.",
+      "financial.category_cycle":
+        "A categoria superior escolhida criaria uma referência circular.",
+      "financial.category_in_use":
+        "Esta categoria possui vínculos históricos e não permite esta mudança de natureza.",
+      "financial.commitment_structure":
+        "Este evento possui múltiplos compromissos. Os valores e vencimentos não podem ser redistribuídos nesta operação.",
+    };
+    if (error.code && conflicts[error.code]) return conflicts[error.code];
     if (error.status === 409)
       return "Os dados mudaram ou a alteração não é permitida. Recarregue o registro antes de editar novamente.";
     if (error.status === 419)
