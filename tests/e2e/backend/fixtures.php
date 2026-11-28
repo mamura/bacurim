@@ -21,6 +21,24 @@ if ($action === 'revoke') {
     DB::table('organization_memberships')->where('user_id', $id)->where('organization_id', 1)->update(['status' => 'revoked', 'revoked_at' => $changedAt, 'updated_at' => $changedAt, 'version' => DB::raw('version + 1')]);
     exit(0);
 }
+if ($action === 'split') {
+    DB::transaction(function () {
+        $event = DB::table('economic_events')->where('description', 'Evento income')->first();
+        if (!$event) throw new RuntimeException('Expected isolated economic fixture.');
+        $row = (array) DB::table('financial_commitments')->where('event_public_id', $event->public_id)->first();
+        DB::table('financial_commitments')->where('id', $row['id'])->update(['expected_amount' => '60.00', 'due_date' => '2000-01-01']);
+        unset($row['id']);
+        $row['public_id'] = '40000000-0000-4000-8000-000000000001';
+        $row['expected_amount'] = '63.45';
+        $row['due_date'] = '2099-01-01';
+        DB::table('financial_commitments')->insert($row);
+    });
+    exit(0);
+}
+if ($action === 'lock') {
+    DB::table('economic_events')->where('description', 'Evento income')->update(['locked_at' => now()]);
+    exit(0);
+}
 if ($action !== 'reset') throw new RuntimeException('Unsupported fixture operation.');
 DB::statement('TRUNCATE organization_memberships, organizations, users, sessions RESTART IDENTITY CASCADE');
 Cache::store('auth_limits')->flush();
