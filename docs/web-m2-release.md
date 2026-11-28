@@ -34,3 +34,5 @@ BRL, duas casas decimais, valor monetário em string e data civil sem conversão
 Não há pagamento, recebimento, realização parcial, transferência, estorno, recorrência, parcelamento ou saldo de caixa calculado. Essas operações pertencem à WEB-M3. Os compromissos pendentes não alteram contas. O valor econômico não é somado novamente por cada compromisso.
 
 A consulta de compromissos recupera a origem por UUID para mostrar descrição/natureza; validar desempenho em volumes maiores antes de ampliar páginas. A árvore de categorias carrega todas as páginas para preservar ancestrais. Não há cache financeiro persistente no navegador. Limitações e decisões estão em [Financial Management](financial-management.md).
+
+A entrega atualiza Next.js e eslint-config-next para 16.4.6, correção compatível dos avisos da versão anterior. npm audit --omit=dev não apresenta vulnerabilidades de produção. Avisos moderados transitivos do ferramental de desenvolvimento seguem a restrição de peers documentada em testing.md.

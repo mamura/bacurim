@@ -80,13 +80,18 @@ function CategoriesContent() {
       description="Classifique receitas, custos e despesas. Categorias inativas continuam identificáveis no histórico."
     >
       {notice && <p role="status">{notice}</p>}
-      {state.status === "ready" && state.data.length === 0 && (
-        <CategoryInitialization
-          onDone={() => {
-            setNotice("Categorias iniciais adicionadas.");
-            void state.reload();
-          }}
-        />
+      {state.status === "ready" && canWrite && (
+        <details open={state.data.length === 0} className="space-y-3">
+          <summary className="cursor-pointer font-medium text-primary">
+            Estrutura inicial de categorias
+          </summary>
+          <CategoryInitialization
+            onDone={() => {
+              setNotice("Categorias iniciais adicionadas.");
+              void state.reload();
+            }}
+          />
+        </details>
       )}
       {editing && state.status === "ready" && (
         <CategoryEditor

@@ -44,4 +44,4 @@ ESLint usa as configurações oficiais Core Web Vitals e TypeScript do Next.js, 
 
 Use `npm run lint`, `npm run lint:fix`, `npm run format:check`, `npm run format` e `npm run typecheck`. Arquivos gerados, vendor e saídas de build são ignorados.
 
-ESLint 9 está fixado porque os plugins transitivos de eslint-config-next 16.4.3 ainda declaram peers até 9. Não atualizar para 10 forçando peers. Reavaliar junto à atualização compatível do pacote Next. As dependências de produção não apresentam alertas no npm audit; o ferramental de desenvolvimento ainda tem alertas moderados transitivos que exigem atualização compatível dos mantenedores.
+ESLint 9 está fixado porque os plugins transitivos de eslint-config-next 16.4.6 ainda declaram peers até 9. Não atualizar para 10 forçando peers. Reavaliar junto à atualização compatível do pacote Next. As dependências de produção não apresentam alertas no npm audit; o ferramental de desenvolvimento ainda tem alertas moderados transitivos que exigem atualização compatível dos mantenedores.
