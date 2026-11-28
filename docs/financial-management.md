@@ -1,0 +1,11 @@
+# Financial Management — WEB-M2
+
+## Arquitetura (#83)
+
+A feature financial-management concentra contas, categorias, eventos e compromissos em componentes separados. Páginas App Router compõem a entrada pública da feature. Contratos, dinheiro, datas e serviços ficam em shared/financial para reutilização sem dependências entre features.
+
+As consultas utilizam OrganizationRequestScope e sessão Sanctum existentes. Estado é local à organização/revisão, descartado na troca, revogação ou logout; não há persistência financeira no navegador. Cada mutação confirma a resposta antes de invalidar a consulta. PATCH usa version; conflito exige recarga explícita.
+
+Reutilizar Button, Input, Card e Table do Bacurim UI. Formulários e filtros preservam semântica nativa e labels. Natureza econômica (income/cost/expense), competência, compromisso (receivable/payable) e vencimento são dimensões separadas. Não existem saldos inferidos nem operações de realização nesta milestone.
+
+Fonte do contrato: bacurim-api/docs/financial-core.md e recursos/requests HTTP da API-M2. BRL decimal em string, datas civis sem timezone. API continua autoridade de integridade e autorização.
