@@ -10,6 +10,8 @@ import {
 } from "@shared/financial/use-financial";
 import { natureLabels } from "@shared/financial/values";
 import { PageContent } from "@shared/ui/page-content";
+import { Button } from "bacurim-ui";
+import { CategoryForm } from "./category-form";
 import { useCallback, useState } from "react";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 import {
@@ -29,7 +31,9 @@ export function CategoriesPage() {
   );
 }
 function CategoriesContent() {
-  const { api } = useWorkspace();
+  const { api, canWrite } = useWorkspace();
+  const [creating, setCreating] = useState(false);
+  const [notice, setNotice] = useState("");
   const load = useCallback(
     (signal: AbortSignal) => allCategories(api, signal),
     [api],
@@ -54,9 +58,30 @@ function CategoriesContent() {
       : [];
   return (
     <PageContent
+      actions={
+        canWrite &&
+        state.status === "ready" && (
+          <Button onClick={() => setCreating(true)}>Nova categoria</Button>
+        )
+      }
       title="Categorias financeiras"
       description="Classifique receitas, custos e despesas. Categorias inativas continuam identificáveis no histórico."
     >
+      {notice && <p role="status">{notice}</p>}
+      {creating && state.status === "ready" && (
+        <CategoryForm
+          categories={state.data}
+          onDone={() => {
+            setCreating(false);
+            setNotice("Categoria salva com sucesso.");
+            void state.reload();
+          }}
+          onCancel={() => {
+            setCreating(false);
+            void state.reload();
+          }}
+        />
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <SelectField
           label="Natureza da categoria"
