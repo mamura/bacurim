@@ -41,6 +41,8 @@ export function EventForm({
       base + "/events" + (event ? "/" + event.public_id : "?saved=1"),
     ),
   );
+  const categoryError =
+    errors.category ?? mutation.fieldError("category_public_id");
   const eligible = categories.filter(
     (c) => c.status === "active" && c.nature === values.nature,
   );
@@ -136,10 +138,8 @@ export function EventForm({
           required
           value={values.category}
           onChange={(e) => change("category", e.target.value)}
-          aria-invalid={Boolean(errors.category)}
-          aria-describedby={
-            errors.category ? "event-category-error" : undefined
-          }
+          aria-invalid={Boolean(categoryError)}
+          aria-describedby={categoryError ? "event-category-error" : undefined}
         >
           {event?.category.status === "inactive" && (
             <option value={event.category.public_id}>
@@ -153,9 +153,9 @@ export function EventForm({
             </option>
           ))}
         </SelectField>
-        {errors.category && (
+        {categoryError && (
           <p id="event-category-error" className="text-danger">
-            {errors.category}
+            {categoryError}
           </p>
         )}
         {eligible.length === 0 && (

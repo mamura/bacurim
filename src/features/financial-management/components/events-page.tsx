@@ -62,6 +62,9 @@ function EventsContent() {
         )
       }
     >
+      {new URLSearchParams(filters.key).get("saved") === "1" && (
+        <p role="status">Evento e compromisso inicial salvos com sucesso.</p>
+      )}
       <form
         key={filters.key}
         aria-label="Filtros de eventos"

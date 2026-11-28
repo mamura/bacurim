@@ -82,7 +82,11 @@ test("conflito preserva preenchimento e bloqueia sobrescrita até recarga", asyn
   expect(changed.status()).toBe(200);
   await page.getByLabel("Descrição").fill("Minha alteração");
   await page.getByRole("button", { name: "Salvar evento" }).click();
-  await expect(page.getByRole("alert")).toContainText("outra sessão");
+  await expect(
+    page
+      .getByRole("form", { name: "Dados do evento econômico" })
+      .getByRole("alert"),
+  ).toContainText("outra sessão");
   await expect(page.getByLabel("Descrição")).toHaveValue("Minha alteração");
   await expect(
     page.getByRole("button", { name: "Salvar evento" }),
