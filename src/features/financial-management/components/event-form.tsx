@@ -2,6 +2,8 @@
 import type {
   EconomicNature,
   EventInput,
+  EventUpdate,
+  EconomicEvent,
   FinancialCategory,
 } from "@shared/financial/contracts";
 import { natureLabels } from "@shared/financial/values";
@@ -21,20 +23,24 @@ import { Failure, Field, SelectField, linkStyle } from "./presentation";
 import { useWorkspace } from "./workspace";
 export function EventForm({
   categories,
+  event,
   nature = "income",
 }: {
   categories: FinancialCategory[];
+  event?: EconomicEvent;
   nature?: EconomicNature;
 }) {
   const { api, base, canWrite } = useWorkspace();
   const router = useRouter();
-  const [values, setValues] = useState(() =>
-    initialEventValues(undefined, nature),
-  );
+  const [values, setValues] = useState(() => initialEventValues(event, nature));
   const [errors, setErrors] = useState<
     Partial<Record<keyof EventFormValues, string>>
   >({});
-  const mutation = useMutation(() => router.push(base + "/events"));
+  const mutation = useMutation(() =>
+    router.push(
+      base + "/events" + (event ? "/" + event.public_id : "?saved=1"),
+    ),
+  );
   const eligible = categories.filter(
     (c) => c.status === "active" && c.nature === values.nature,
   );
@@ -51,7 +57,7 @@ export function EventForm({
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
-        const found = validateEvent(values, categories);
+        const found = validateEvent(values, categories, event);
         setErrors(found);
         if (Object.keys(found).length) {
           document.getElementById("event-errors")?.focus();
@@ -59,7 +65,12 @@ export function EventForm({
         }
         if (canWrite)
           void mutation.run(() =>
-            api.events.create(eventPayload(values) as EventInput),
+            event
+              ? api.events.update(
+                  event.public_id,
+                  eventPayload(values, event) as EventUpdate,
+                )
+              : api.events.create(eventPayload(values) as EventInput),
           );
       }}
     >
@@ -75,6 +86,7 @@ export function EventForm({
       >
         <legend className="px-2 font-semibold">Evento econômico</legend>
         <SelectField
+          disabled={Boolean(event)}
           label="Natureza econômica"
           value={values.nature}
           onChange={(e) =>
@@ -101,6 +113,7 @@ export function EventForm({
         />
         <div className="grid gap-4 sm:grid-cols-2">
           <Field
+            disabled={Boolean(event && event.commitments.length !== 1)}
             label="Valor (R$)"
             required
             inputMode="decimal"
@@ -128,6 +141,11 @@ export function EventForm({
             errors.category ? "event-category-error" : undefined
           }
         >
+          {event?.category.status === "inactive" && (
+            <option value={event.category.public_id}>
+              {event.category.name} (inativa · referência histórica)
+            </option>
+          )}
           <option value="">Selecione uma categoria ativa</option>
           {eligible.map((c) => (
             <option key={c.public_id} value={c.public_id}>
@@ -149,17 +167,26 @@ export function EventForm({
           </p>
         )}
       </fieldset>
+      {event && event.commitments.length > 1 && (
+        <p>
+          Este evento possui múltiplos compromissos. Valor e vencimentos são
+          preservados; você pode editar descrição, competência e classificação.
+        </p>
+      )}
       <fieldset
         disabled={mutation.pending || mutation.blocked || !canWrite}
         className="space-y-4 rounded border border-border bg-white p-5"
       >
-        <legend className="px-2 font-semibold">Compromisso inicial</legend>
+        <legend className="px-2 font-semibold">
+          {event ? "Compromisso relacionado" : "Compromisso inicial"}
+        </legend>
         <p>
           O valor {values.nature === "income" ? "a receber" : "a pagar"} será
           igual ao valor econômico. Este registro ainda não representa um{" "}
           {values.nature === "income" ? "recebimento" : "pagamento"}.
         </p>
         <Field
+          disabled={Boolean(event && event.commitments.length !== 1)}
           label="Data de vencimento"
           required
           type="date"
@@ -175,7 +202,7 @@ export function EventForm({
             mutation.pending ||
             mutation.blocked ||
             !canWrite ||
-            eligible.length === 0
+            (eligible.length === 0 && !event)
           }
         >
           {mutation.pending ? "Salvando..." : "Salvar evento"}
