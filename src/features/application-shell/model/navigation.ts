@@ -9,6 +9,12 @@ export interface ApplicationNavigationItem {
   permission: PresentationPermission;
 }
 export const applicationNavigation: readonly ApplicationNavigationItem[] = [
+  {
+    id: "financial",
+    label: "Financeiro",
+    suffix: "/financial",
+    permission: "financial.read",
+  },
   { id: "home", label: "Início", suffix: "", permission: "financial.read" },
   {
     id: "access",

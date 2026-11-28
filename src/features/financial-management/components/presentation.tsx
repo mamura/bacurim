@@ -1,0 +1,181 @@
+"use client";
+import { ApiError } from "@shared/http";
+import {
+  Button,
+  Input,
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "bacurim-ui";
+import type {
+  ReactNode,
+  InputHTMLAttributes,
+  SelectHTMLAttributes,
+} from "react";
+import { useId } from "react";
+export const linkStyle =
+  "font-medium text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-primary";
+export function financialError(error: unknown): string {
+  if (error instanceof ApiError) {
+    if (error.status === 409)
+      return "Os dados mudaram ou a alteração não é permitida. Recarregue o registro antes de editar novamente.";
+    if (error.status === 419)
+      return "A sessão de segurança precisa ser renovada. Recarregue a página e entre novamente se necessário.";
+    if (error.kind === "network" || error.kind === "timeout")
+      return "Não foi possível confirmar a operação. Consulte a listagem antes de tentar enviar novamente.";
+    return error.message;
+  }
+  return "Não foi possível concluir a solicitação.";
+}
+export function Failure({
+  error,
+  retry,
+}: {
+  error: unknown;
+  retry?: () => void;
+}) {
+  return (
+    <div className="space-y-3">
+      <p
+        role="alert"
+        className="rounded border border-danger p-4 text-text-primary"
+      >
+        {financialError(error)}
+      </p>
+      {retry && (
+        <Button variant="outline" onClick={retry}>
+          Recarregar dados
+        </Button>
+      )}
+    </div>
+  );
+}
+export function Loading() {
+  return (
+    <p role="status" className="p-4">
+      Carregando dados financeiros...
+    </p>
+  );
+}
+export function Empty() {
+  return (
+    <p role="status" className="rounded border border-border p-6">
+      Nenhum registro encontrado para esta consulta.
+    </p>
+  );
+}
+export function Field({
+  label,
+  error,
+  ...props
+}: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string }) {
+  const id = useId();
+  return (
+    <div className="space-y-2">
+      <label htmlFor={id} className="body-sm font-medium">
+        {label}
+      </label>
+      <Input
+        {...props}
+        id={id}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? id + "-error" : undefined}
+      />
+      {error && (
+        <p id={id + "-error"} className="body-sm text-danger">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+export function SelectField({
+  label,
+  children,
+  ...props
+}: SelectHTMLAttributes<HTMLSelectElement> & { label: string }) {
+  const id = useId();
+  return (
+    <div className="space-y-2">
+      <label htmlFor={id} className="body-sm font-medium">
+        {label}
+      </label>
+      <select
+        {...props}
+        id={id}
+        className="min-h-11 w-full rounded border border-slate-400 bg-white px-3 text-slate-900 focus-visible:outline-2 focus-visible:outline-primary"
+      >
+        {children}
+      </select>
+    </div>
+  );
+}
+export function FinancialTable({
+  headers,
+  children,
+  caption,
+}: {
+  headers: string[];
+  children: ReactNode;
+  caption: string;
+}) {
+  return (
+    <div
+      className="max-w-full overflow-x-auto rounded border border-border"
+      tabIndex={0}
+      role="region"
+      aria-label={caption}
+    >
+      <Table>
+        <caption className="sr-only">{caption}</caption>
+        <TableHeader>
+          <TableRow>
+            {headers.map((h) => (
+              <TableHead key={h} scope="col">
+                {h}
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody>{children}</TableBody>
+      </Table>
+    </div>
+  );
+}
+export { TableRow, TableCell };
+export function Pagination({
+  page,
+  last,
+  total,
+  onPage,
+}: {
+  page: number;
+  last: number;
+  total: number;
+  onPage: (page: number) => void;
+}) {
+  return (
+    <nav aria-label="Paginação" className="flex flex-wrap items-center gap-4">
+      <Button
+        variant="outline"
+        disabled={page <= 1}
+        onClick={() => onPage(page - 1)}
+      >
+        Anterior
+      </Button>
+      <span>
+        Página {page} de {last} · {total} registros
+      </span>
+      <Button
+        variant="outline"
+        disabled={page >= last}
+        onClick={() => onPage(page + 1)}
+      >
+        Próxima
+      </Button>
+    </nav>
+  );
+}
