@@ -70,20 +70,37 @@ export function Empty() {
 export function Field({
   label,
   error,
+  type = "text",
   ...props
-}: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string }) {
+}: Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type"> & {
+  label: string;
+  type?: "text" | "date" | "number" | "search";
+  error?: string;
+}) {
   const id = useId();
   return (
     <div className="space-y-2">
       <label htmlFor={id} className="body-sm font-medium">
         {label}
       </label>
-      <Input
-        {...props}
-        id={id}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? id + "-error" : undefined}
-      />
+      {type === "date" ? (
+        <input
+          {...props}
+          type="date"
+          id={id}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? id + "-error" : undefined}
+          className="min-h-11 w-full rounded border border-slate-400 bg-white px-3 text-slate-900 focus-visible:outline-2 focus-visible:outline-primary"
+        />
+      ) : (
+        <Input
+          {...props}
+          type={type}
+          id={id}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? id + "-error" : undefined}
+        />
+      )}
       {error && (
         <p id={id + "-error"} className="body-sm text-danger">
           {error}

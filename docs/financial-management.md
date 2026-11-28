@@ -9,3 +9,7 @@ As consultas utilizam OrganizationRequestScope e sessão Sanctum existentes. Est
 Reutilizar Button, Input, Card e Table do Bacurim UI. Formulários e filtros preservam semântica nativa e labels. Natureza econômica (income/cost/expense), competência, compromisso (receivable/payable) e vencimento são dimensões separadas. Não existem saldos inferidos nem operações de realização nesta milestone.
 
 Fonte do contrato: bacurim-api/docs/financial-core.md e recursos/requests HTTP da API-M2. BRL decimal em string, datas civis sem timezone. API continua autoridade de integridade e autorização.
+
+## Contratos e isolamento (#88)
+
+Serviços usam somente rotas reais API-M2, validam envelopes e recursos, e não seguem URLs retornadas pela API como contexto de autorização. Paginação é reconstruída com parâmetros validados. Mutações não têm retry automático, dinheiro permanece string, PATCH carrega a versão lida. Catálogo não é duplicado: a inicialização explícita instala somente as raízes aprovadas no backend. Testes cobrem precisão, calendário, escopo, versionamento e respostas obsoletas.

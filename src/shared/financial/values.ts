@@ -4,7 +4,7 @@ export function parseMoney(input: string): string | null {
   if (!/^(0|[1-9][0-9]{0,15})(\.[0-9]{1,2})?$/.test(value)) return null;
   const [whole, decimal = ""] = value.split(".");
   const normalized = whole + "." + decimal.padEnd(2, "0");
-  return BigInt(whole + decimal.padEnd(2, "0")) > 0n ? normalized : null;
+  return BigInt(whole + decimal.padEnd(2, "0")) > BigInt(0) ? normalized : null;
 }
 export function formatMoney(value: string): string {
   if (!/^(0|[1-9][0-9]{0,15})\.[0-9]{2}$/.test(value))
