@@ -17,3 +17,7 @@ Serviços usam somente rotas reais API-M2, validam envelopes e recursos, e não 
 ## Contas (#90–#95)
 
 A página /financial/accounts consulta tipos e estados com paginação real. Criação e edição usam nome/tipo; ativação é PATCH com versão e confirmação em diálogo. Edição busca snapshot individual atualizado. Falhas preservam o formulário; conflitos e resultado incerto bloqueiam reenvio até descarte/recarga explícitos. Viewer consulta sem ações de escrita. Não há saldo fictício, exclusão nem movimentação. Dados/formulários são desmontados junto do escopo empresarial.
+
+## Categorias (#97–#102)
+
+A consulta percorre todas as páginas status=all antes de representar os caminhos hierárquicos. Natureza/estado podem ser filtrados sem perder os ancestrais. Pais permitidos são ativos, da mesma natureza, excluindo a categoria e toda sua descendência. Renomear preserva UUID; campos inalterados de pai/natureza são omitidos para manter referências históricas inativas. A API valida novamente ciclos, natureza e utilização histórica. Não há exclusão ou mesclagem. Inicialização do catálogo é ação explícita em organização vazia, sem lista padrão independente no frontend.
