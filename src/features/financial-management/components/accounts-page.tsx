@@ -4,6 +4,7 @@ import { useFinancialQuery } from "@shared/financial/use-financial";
 import { accountTypeLabels } from "@shared/financial/values";
 import { PageContent } from "@shared/ui/page-content";
 import { Button } from "bacurim-ui";
+import { AccountEditor } from "./account-editor";
 import { AccountForm } from "./account-form";
 import { useCallback, useState } from "react";
 import {
@@ -26,6 +27,7 @@ export function AccountsPage() {
 }
 function AccountsContent() {
   const { api, canWrite } = useWorkspace();
+  const [editing, setEditing] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [notice, setNotice] = useState("");
   const [query, setQuery] = useState<FinancialQuery>({ page: 1, sort: "name" });
@@ -40,6 +42,7 @@ function AccountsContent() {
         canWrite && (
           <Button
             onClick={() => {
+              setEditing(null);
               setCreating(true);
               setNotice("");
             }}
@@ -52,6 +55,20 @@ function AccountsContent() {
       description="Locais onde sua empresa mantém recursos. O saldo será disponibilizado com as movimentações realizadas."
     >
       {notice && <p role="status">{notice}</p>}
+      {editing && (
+        <AccountEditor
+          id={editing}
+          onDone={() => {
+            setEditing(null);
+            setNotice("Conta atualizada com sucesso.");
+            void state.reload();
+          }}
+          onCancel={() => {
+            setEditing(null);
+            void state.reload();
+          }}
+        />
+      )}
       {creating && (
         <AccountForm
           onDone={() => {
@@ -125,7 +142,7 @@ function AccountsContent() {
           ) : (
             <FinancialTable
               caption="Contas financeiras"
-              headers={["Nome", "Tipo", "Estado"]}
+              headers={["Nome", "Tipo", "Estado", "Ações"]}
             >
               {state.data.data.map((account) => (
                 <TableRow key={account.public_id}>
@@ -133,6 +150,19 @@ function AccountsContent() {
                   <TableCell>{accountTypeLabels[account.type]}</TableCell>
                   <TableCell>
                     {account.status === "active" ? "Ativa" : "Inativa"}
+                  </TableCell>
+                  <TableCell>
+                    {canWrite && (
+                      <Button
+                        variant="outline"
+                        onClick={() => {
+                          setCreating(false);
+                          setEditing(account.public_id);
+                        }}
+                      >
+                        Editar <span className="sr-only">{account.name}</span>
+                      </Button>
+                    )}
                   </TableCell>
                 </TableRow>
               ))}
