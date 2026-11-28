@@ -21,3 +21,7 @@ A página /financial/accounts consulta tipos e estados com paginação real. Cri
 ## Categorias (#97–#102)
 
 A consulta percorre todas as páginas status=all antes de representar os caminhos hierárquicos. Natureza/estado podem ser filtrados sem perder os ancestrais. Pais permitidos são ativos, da mesma natureza, excluindo a categoria e toda sua descendência. Renomear preserva UUID; campos inalterados de pai/natureza são omitidos para manter referências históricas inativas. A API valida novamente ciclos, natureza e utilização histórica. Não há exclusão ou mesclagem. Inicialização do catálogo é ação explícita em organização vazia, sem lista padrão independente no frontend.
+
+## Registro econômico — UX (#104)
+
+Uma única submissão cria evento e compromisso inicial atomicamente no backend. Formulário separa descrição, natureza, valor BRL, categoria ativa, data de competência e vencimento. Nenhuma data deriva automaticamente da outra. Sem seleção de conta ou indicação de realizado. Edição usa editable/version; natureza é imutável, e múltiplos compromissos permitem somente descrição/competência/classificação sem redistribuição. Referência antiga a categoria inativa permanece visível e é omitida do PATCH quando inalterada.
