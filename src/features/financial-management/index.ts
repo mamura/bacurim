@@ -6,3 +6,4 @@ export { EventEditPage } from "./components/event-edit-page";
 export { EventsPage } from "./components/events-page";
 export { EventDetailPage } from "./components/event-detail-page";
 export { CommitmentsPage } from "./components/commitments-page";
+export { CommitmentDetailPage } from "./components/commitment-detail-page";
