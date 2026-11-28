@@ -11,6 +11,7 @@ import {
 import { natureLabels } from "@shared/financial/values";
 import { PageContent } from "@shared/ui/page-content";
 import { Button } from "bacurim-ui";
+import { StatusAction } from "./status-action";
 import { CategoryEditor } from "./category-editor";
 import { CategoryForm } from "./category-form";
 import { useCallback, useState } from "react";
@@ -157,6 +158,23 @@ function CategoriesContent() {
                 {c.is_default ? "Estrutura inicial" : "Personalizada"}
               </TableCell>
               <TableCell>
+                {canWrite && (
+                  <StatusAction
+                    key={c.public_id + ":" + c.version}
+                    name={c.name}
+                    status={c.status}
+                    update={() =>
+                      api.categories.update(c.public_id, {
+                        version: c.version,
+                        status: c.status === "active" ? "inactive" : "active",
+                      })
+                    }
+                    onDone={() => {
+                      setNotice("Estado da categoria atualizado.");
+                      void state.reload();
+                    }}
+                  />
+                )}
                 {canWrite && (
                   <Button
                     variant="outline"

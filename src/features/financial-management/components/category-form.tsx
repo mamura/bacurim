@@ -50,6 +50,9 @@ export function CategoryForm({
                 ? api.categories.update(category.public_id, {
                     name: name.trim(),
                     version: category.version,
+                    ...(parent !== (category.parent_public_id ?? "")
+                      ? { parent_public_id: parent || null }
+                      : {}),
                     ...(nature !== category.nature ? { nature } : {}),
                   })
                 : api.categories.create({
@@ -91,11 +94,17 @@ export function CategoryForm({
             ))}
           </SelectField>
           <SelectField
-            disabled={Boolean(category)}
             label="Categoria superior"
             value={parent}
             onChange={(e) => setParent(e.target.value)}
           >
+            {category?.parent_public_id &&
+              !parents.some((c) => c.public_id === category.parent_public_id) &&
+              parent === category.parent_public_id && (
+                <option value={parent}>
+                  Manter categoria superior atual (inativa)
+                </option>
+              )}
             <option value="">Sem categoria superior</option>
             {parents.map((c) => (
               <option key={c.public_id} value={c.public_id}>
