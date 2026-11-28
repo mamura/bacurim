@@ -29,3 +29,7 @@ Uma única submissão cria evento e compromisso inicial atomicamente no backend.
 ## Integração dos formulários (#108)
 
 Criação envia POST /economic-events com um commitment na mesma operação. Nunca encadeia uma segunda escrita ou tenta novamente automaticamente após timeout. Edição lê snapshot individual, envia PATCH/version e omite natureza/autoria/origem/organização. Mudanças de competência não alteram vencimento. Erros de integridade recebem mensagens próprias; 409 bloqueia nova submissão até descarte e recarga. Revogação/sessão usam os mecanismos compartilhados; o escopo fecha requisições pendentes e desmonta o estado privado.
+
+## Consultas e rastreabilidade (#111–#116)
+
+Rotas sob /app/organizations/{UUID}/financial: accounts, categories, events, events/new, events/{UUID}, events/{UUID}/edit, receivables, payables e commitments/{UUID}. Filtros de eventos e compromissos permanecem na URL; paginação/ordenação usam contratos reais. Cada listagem fixa a direção receivable/payable sem permitir inversão por parâmetro. Detalhes mantêm links empresariais e mostram competência separada de vencimento. O valor econômico aparece uma vez; compromissos mostram esperado/pendente da API, sem soma ou saldo de conta inferido. Origem dos compromissos é consultada por UUID para distinguir custo/despesa, com no máximo uma página por consulta (padrão 20); avaliar endpoint expandido na evolução antes de aumentar o volume. WEB-M3 deverá implementar realizações e saldos rastreáveis.

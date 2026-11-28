@@ -7,6 +7,38 @@ import Link from "next/link";
 import { linkStyle } from "./presentation";
 export const financialLinks = [
   {
+    path: "events",
+    title: "Eventos econômicos",
+    description: "Consulte receitas, custos e despesas por competência.",
+  },
+  {
+    path: "events/new?nature=income",
+    title: "Registrar receita",
+    description: "Reconheça a receita e seu compromisso inicial a receber.",
+  },
+  {
+    path: "events/new?nature=cost",
+    title: "Registrar custo",
+    description: "Registre custos e o vencimento do compromisso a pagar.",
+  },
+  {
+    path: "events/new?nature=expense",
+    title: "Registrar despesa",
+    description:
+      "Registre despesas mantendo competência e vencimento independentes.",
+  },
+  {
+    path: "receivables",
+    title: "Contas a receber",
+    description:
+      "Consulte direitos financeiros, vencimentos e saldos pendentes.",
+  },
+  {
+    path: "payables",
+    title: "Contas a pagar",
+    description: "Consulte obrigações e identifique sua origem econômica.",
+  },
+  {
     path: "categories",
     title: "Categorias financeiras",
     description:
