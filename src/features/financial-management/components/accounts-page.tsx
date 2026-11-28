@@ -3,6 +3,8 @@ import type { FinancialQuery } from "@shared/financial/contracts";
 import { useFinancialQuery } from "@shared/financial/use-financial";
 import { accountTypeLabels } from "@shared/financial/values";
 import { PageContent } from "@shared/ui/page-content";
+import { Button } from "bacurim-ui";
+import { AccountForm } from "./account-form";
 import { useCallback, useState } from "react";
 import {
   Empty,
@@ -23,7 +25,9 @@ export function AccountsPage() {
   );
 }
 function AccountsContent() {
-  const { api } = useWorkspace();
+  const { api, canWrite } = useWorkspace();
+  const [creating, setCreating] = useState(false);
+  const [notice, setNotice] = useState("");
   const [query, setQuery] = useState<FinancialQuery>({ page: 1, sort: "name" });
   const load = useCallback(
     (signal: AbortSignal) => api.accounts.list(query, signal),
@@ -32,9 +36,35 @@ function AccountsContent() {
   const state = useFinancialQuery(load);
   return (
     <PageContent
+      actions={
+        canWrite && (
+          <Button
+            onClick={() => {
+              setCreating(true);
+              setNotice("");
+            }}
+          >
+            Nova conta
+          </Button>
+        )
+      }
       title="Contas financeiras"
       description="Locais onde sua empresa mantém recursos. O saldo será disponibilizado com as movimentações realizadas."
     >
+      {notice && <p role="status">{notice}</p>}
+      {creating && (
+        <AccountForm
+          onDone={() => {
+            setCreating(false);
+            setNotice("Conta salva com sucesso.");
+            void state.reload();
+          }}
+          onCancel={() => {
+            setCreating(false);
+            void state.reload();
+          }}
+        />
+      )}
       <div className="grid gap-4 sm:grid-cols-3">
         <SelectField
           label="Estado da conta"
