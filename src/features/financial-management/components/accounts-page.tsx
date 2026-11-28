@@ -4,6 +4,7 @@ import { useFinancialQuery } from "@shared/financial/use-financial";
 import { accountTypeLabels } from "@shared/financial/values";
 import { PageContent } from "@shared/ui/page-content";
 import { Button } from "bacurim-ui";
+import { StatusAction } from "./status-action";
 import { AccountEditor } from "./account-editor";
 import { AccountForm } from "./account-form";
 import { useCallback, useState } from "react";
@@ -152,6 +153,26 @@ function AccountsContent() {
                     {account.status === "active" ? "Ativa" : "Inativa"}
                   </TableCell>
                   <TableCell>
+                    {canWrite && (
+                      <StatusAction
+                        key={account.public_id + ":" + account.version}
+                        name={account.name}
+                        status={account.status}
+                        update={() =>
+                          api.accounts.update(account.public_id, {
+                            version: account.version,
+                            status:
+                              account.status === "active"
+                                ? "inactive"
+                                : "active",
+                          })
+                        }
+                        onDone={() => {
+                          setNotice("Estado da conta atualizado.");
+                          void state.reload();
+                        }}
+                      />
+                    )}
                     {canWrite && (
                       <Button
                         variant="outline"
