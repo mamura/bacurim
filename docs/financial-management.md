@@ -13,3 +13,7 @@ Fonte do contrato: bacurim-api/docs/financial-core.md e recursos/requests HTTP d
 ## Contratos e isolamento (#88)
 
 Serviços usam somente rotas reais API-M2, validam envelopes e recursos, e não seguem URLs retornadas pela API como contexto de autorização. Paginação é reconstruída com parâmetros validados. Mutações não têm retry automático, dinheiro permanece string, PATCH carrega a versão lida. Catálogo não é duplicado: a inicialização explícita instala somente as raízes aprovadas no backend. Testes cobrem precisão, calendário, escopo, versionamento e respostas obsoletas.
+
+## Contas (#90–#95)
+
+A página /financial/accounts consulta tipos e estados com paginação real. Criação e edição usam nome/tipo; ativação é PATCH com versão e confirmação em diálogo. Edição busca snapshot individual atualizado. Falhas preservam o formulário; conflitos e resultado incerto bloqueiam reenvio até descarte/recarga explícitos. Viewer consulta sem ações de escrita. Não há saldo fictício, exclusão nem movimentação. Dados/formulários são desmontados junto do escopo empresarial.
