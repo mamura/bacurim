@@ -7,6 +7,12 @@ import Link from "next/link";
 import { linkStyle } from "./presentation";
 export const financialLinks = [
   {
+    path: "categories",
+    title: "Categorias financeiras",
+    description:
+      "Organize sua classificação de receitas, custos e despesas preservando o histórico.",
+  },
+  {
     path: "accounts",
     title: "Contas financeiras",
     description:

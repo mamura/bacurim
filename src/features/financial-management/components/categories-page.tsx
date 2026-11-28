@@ -12,6 +12,7 @@ import { natureLabels } from "@shared/financial/values";
 import { PageContent } from "@shared/ui/page-content";
 import { Button } from "bacurim-ui";
 import { StatusAction } from "./status-action";
+import { CategoryInitialization } from "./category-initialization";
 import { CategoryEditor } from "./category-editor";
 import { CategoryForm } from "./category-form";
 import { useCallback, useState } from "react";
@@ -78,6 +79,14 @@ function CategoriesContent() {
       description="Classifique receitas, custos e despesas. Categorias inativas continuam identificáveis no histórico."
     >
       {notice && <p role="status">{notice}</p>}
+      {state.status === "ready" && state.data.length === 0 && (
+        <CategoryInitialization
+          onDone={() => {
+            setNotice("Categorias iniciais adicionadas.");
+            void state.reload();
+          }}
+        />
+      )}
       {editing && state.status === "ready" && (
         <CategoryEditor
           id={editing}
