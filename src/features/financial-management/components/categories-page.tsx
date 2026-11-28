@@ -184,6 +184,10 @@ function CategoriesContent() {
                         status: c.status === "active" ? "inactive" : "active",
                       })
                     }
+                    onReload={() => {
+                      setNotice("");
+                      void state.reload();
+                    }}
                     onDone={() => {
                       setNotice("Estado da categoria atualizado.");
                       void state.reload();

@@ -168,6 +168,10 @@ function AccountsContent() {
                                 : "active",
                           })
                         }
+                        onReload={() => {
+                          setNotice("");
+                          void state.reload();
+                        }}
                         onDone={() => {
                           setNotice("Estado da conta atualizado.");
                           void state.reload();

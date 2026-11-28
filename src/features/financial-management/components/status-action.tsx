@@ -19,11 +19,13 @@ export function StatusAction({
   status,
   update,
   onDone,
+  onReload,
 }: {
   name: string;
   status: ResourceStatus;
   update: () => Promise<unknown>;
   onDone: () => void;
+  onReload: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const mutation = useMutation(() => {
@@ -65,7 +67,7 @@ export function StatusAction({
             disabled={mutation.pending}
             onClick={() => {
               setOpen(false);
-              if (mutation.blocked) onDone();
+              if (mutation.blocked) onReload();
             }}
           >
             Cancelar
