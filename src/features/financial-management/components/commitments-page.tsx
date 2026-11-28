@@ -30,14 +30,20 @@ function CommitmentsContent({ nature }: { nature: CommitmentNature }) {
   const filters = useFinancialFilters();
   const queryKey = JSON.stringify(filters.query);
   const load = useCallback(
-    (signal: AbortSignal) =>
-      api.commitments.list(
+    async (signal: AbortSignal) => {
+      const commitments = await api.commitments.list(
         {
           ...(JSON.parse(queryKey) as FinancialQuery),
           "filter[nature]": nature,
         },
         signal,
-      ),
+      );
+      const ids = [...new Set(commitments.data.map((c) => c.event_public_id))];
+      const entries = await Promise.all(
+        ids.map(async (id) => [id, await api.events.get(id)] as const),
+      );
+      return { commitments, events: Object.fromEntries(entries) };
+    },
     [api, queryKey, nature],
   );
   const state = useFinancialQuery(load);
@@ -109,15 +115,18 @@ function CommitmentsContent({ nature }: { nature: CommitmentNature }) {
         <Failure error={state.error} retry={state.reload} />
       ) : (
         <>
-          {state.data.data.length === 0 ? (
+          {state.data.commitments.data.length === 0 ? (
             <Empty />
           ) : (
-            <CommitmentTable items={state.data.data} />
+            <CommitmentTable
+              items={state.data.commitments.data}
+              events={state.data.events}
+            />
           )}
           <Pagination
-            page={state.data.meta.current_page}
-            last={state.data.meta.last_page}
-            total={state.data.meta.total}
+            page={state.data.commitments.meta.current_page}
+            last={state.data.commitments.meta.last_page}
+            total={state.data.commitments.meta.total}
             onPage={(page) => filters.update({ ...filters.query, page })}
           />
         </>
