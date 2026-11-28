@@ -10,11 +10,13 @@ import {
   Mail,
   UserRound,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 export function UserAccountMenu() {
   const { user, store, status } = useSession();
-  const { active } = useActiveOrganization();
+  const { active, canSwitch } = useActiveOrganization();
+  const router = useRouter();
 
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -29,7 +31,7 @@ export function UserAccountMenu() {
   const userInitials = (
     nameParts.length > 1
       ? `${nameParts[0]?.[0]}${nameParts.at(-1)?.[0]}`
-      : nameParts[0]?.[0] ?? "U"
+      : (nameParts[0]?.[0] ?? "U")
   ).toUpperCase();
 
   useEffect(() => {
@@ -109,17 +111,11 @@ export function UserAccountMenu() {
                   {userName}
                 </p>
 
-                <p className="truncate text-xs text-slate-500">
-                  {companyName}
-                </p>
+                <p className="truncate text-xs text-slate-500">{companyName}</p>
 
                 {user?.email && (
                   <div className="mt-1 flex items-center gap-2 text-xs text-slate-500">
-                    <Mail
-                      size={14}
-                      className="shrink-0"
-                      aria-hidden="true"
-                    />
+                    <Mail size={14} className="shrink-0" aria-hidden="true" />
 
                     <span className="truncate">{user.email}</span>
                   </div>
@@ -128,6 +124,20 @@ export function UserAccountMenu() {
             </div>
           </div>
 
+          {canSwitch && (
+            <div className="border-t border-slate-200">
+              <button
+                type="button"
+                className="w-full px-5 py-4 text-left font-medium text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                onClick={() => {
+                  setMenuOpen(false);
+                  router.push("/app");
+                }}
+              >
+                Trocar empresa
+              </button>
+            </div>
+          )}
           <div className="border-t border-slate-200">
             <button
               type="button"
@@ -139,9 +149,7 @@ export function UserAccountMenu() {
               </div>
 
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-slate-800">
-                  Meu perfil
-                </p>
+                <p className="text-sm font-medium text-slate-800">Meu perfil</p>
 
                 <p className="text-xs text-slate-500">
                   Gerencie seus dados pessoais
@@ -169,9 +177,7 @@ export function UserAccountMenu() {
                   Alterar senha
                 </p>
 
-                <p className="text-xs text-slate-500">
-                  Segurança da sua conta
-                </p>
+                <p className="text-xs text-slate-500">Segurança da sua conta</p>
               </div>
 
               <ChevronRight
