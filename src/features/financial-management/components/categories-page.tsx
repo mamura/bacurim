@@ -1,0 +1,110 @@
+"use client";
+import type {
+  EconomicNature,
+  ResourceStatus,
+} from "@shared/financial/contracts";
+import { categoryPath } from "@shared/financial/categories";
+import {
+  allCategories,
+  useFinancialQuery,
+} from "@shared/financial/use-financial";
+import { natureLabels } from "@shared/financial/values";
+import { PageContent } from "@shared/ui/page-content";
+import { useCallback, useState } from "react";
+import { FinancialWorkspace, useWorkspace } from "./workspace";
+import {
+  Empty,
+  Failure,
+  Loading,
+  FinancialTable,
+  TableRow,
+  TableCell,
+  SelectField,
+} from "./presentation";
+export function CategoriesPage() {
+  return (
+    <FinancialWorkspace>
+      <CategoriesContent />
+    </FinancialWorkspace>
+  );
+}
+function CategoriesContent() {
+  const { api } = useWorkspace();
+  const load = useCallback(
+    (signal: AbortSignal) => allCategories(api, signal),
+    [api],
+  );
+  const state = useFinancialQuery(load);
+  const [nature, setNature] = useState<EconomicNature | "">("");
+  const [status, setStatus] = useState<ResourceStatus | "">("");
+  const categories =
+    state.status === "ready"
+      ? state.data
+          .filter(
+            (c) =>
+              (!nature || c.nature === nature) &&
+              (!status || c.status === status),
+          )
+          .sort((a, b) =>
+            categoryPath(a, state.data).localeCompare(
+              categoryPath(b, state.data),
+              "pt-BR",
+            ),
+          )
+      : [];
+  return (
+    <PageContent
+      title="Categorias financeiras"
+      description="Classifique receitas, custos e despesas. Categorias inativas continuam identificáveis no histórico."
+    >
+      <div className="grid gap-4 sm:grid-cols-2">
+        <SelectField
+          label="Natureza da categoria"
+          value={nature}
+          onChange={(e) => setNature(e.target.value as EconomicNature | "")}
+        >
+          <option value="">Todas</option>
+          {Object.entries(natureLabels).map(([v, l]) => (
+            <option key={v} value={v}>
+              {l}
+            </option>
+          ))}
+        </SelectField>
+        <SelectField
+          label="Estado da categoria"
+          value={status}
+          onChange={(e) => setStatus(e.target.value as ResourceStatus | "")}
+        >
+          <option value="">Todos</option>
+          <option value="active">Ativa</option>
+          <option value="inactive">Inativa</option>
+        </SelectField>
+      </div>
+      {state.status === "loading" ? (
+        <Loading />
+      ) : state.status === "error" ? (
+        <Failure error={state.error} retry={state.reload} />
+      ) : categories.length === 0 ? (
+        <Empty />
+      ) : (
+        <FinancialTable
+          caption="Categorias financeiras"
+          headers={["Categoria e hierarquia", "Natureza", "Estado", "Origem"]}
+        >
+          {categories.map((c) => (
+            <TableRow key={c.public_id}>
+              <TableCell>{categoryPath(c, state.data)}</TableCell>
+              <TableCell>{natureLabels[c.nature]}</TableCell>
+              <TableCell>
+                {c.status === "active" ? "Ativa" : "Inativa"}
+              </TableCell>
+              <TableCell>
+                {c.is_default ? "Estrutura inicial" : "Personalizada"}
+              </TableCell>
+            </TableRow>
+          ))}
+        </FinancialTable>
+      )}
+    </PageContent>
+  );
+}
