@@ -4,6 +4,7 @@ import type {
   EventInput,
   FinancialCategory,
 } from "@shared/financial/contracts";
+import { natureLabels } from "@shared/financial/values";
 import { categoryPath } from "@shared/financial/categories";
 import { Button } from "bacurim-ui";
 import Link from "next/link";
@@ -73,6 +74,23 @@ export function EventForm({
         className="space-y-4 rounded border border-border bg-white p-5"
       >
         <legend className="px-2 font-semibold">Evento econômico</legend>
+        <SelectField
+          label="Natureza econômica"
+          value={values.nature}
+          onChange={(e) =>
+            setValues({
+              ...values,
+              nature: e.target.value as EconomicNature,
+              category: "",
+            })
+          }
+        >
+          {Object.entries(natureLabels).map(([v, l]) => (
+            <option key={v} value={v}>
+              {l}
+            </option>
+          ))}
+        </SelectField>
         <Field
           label="Descrição"
           required
@@ -137,8 +155,9 @@ export function EventForm({
       >
         <legend className="px-2 font-semibold">Compromisso inicial</legend>
         <p>
-          O valor a receber será igual ao valor econômico. Este registro ainda
-          não representa um recebimento.
+          O valor {values.nature === "income" ? "a receber" : "a pagar"} será
+          igual ao valor econômico. Este registro ainda não representa um{" "}
+          {values.nature === "income" ? "recebimento" : "pagamento"}.
         </p>
         <Field
           label="Data de vencimento"
