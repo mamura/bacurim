@@ -11,24 +11,30 @@ import { useMutation } from "../hooks/use-mutation";
 import { Failure, Field, SelectField } from "./presentation";
 import { useWorkspace } from "./workspace";
 export function CategoryForm({
+  category,
   categories,
   onDone,
   onCancel,
 }: {
+  category?: FinancialCategory;
   categories: FinancialCategory[];
   onDone: () => void;
   onCancel: () => void;
 }) {
   const { api, canWrite } = useWorkspace();
-  const [name, setName] = useState("");
-  const [nature, setNature] = useState<EconomicNature>("income");
-  const [parent, setParent] = useState("");
+  const [name, setName] = useState(category?.name ?? "");
+  const [nature, setNature] = useState<EconomicNature>(
+    category?.nature ?? "income",
+  );
+  const [parent, setParent] = useState(category?.parent_public_id ?? "");
   const [invalid, setInvalid] = useState(false);
   const mutation = useMutation(onDone);
-  const parents = allowedParents(categories, nature);
+  const parents = allowedParents(categories, nature, category?.public_id);
   return (
     <section className="rounded border border-border bg-white p-5">
-      <h2 className="heading-md mb-4">Nova categoria</h2>
+      <h2 className="heading-md mb-4">
+        {category ? "Editar categoria" : "Nova categoria"}
+      </h2>
       <form
         aria-label="Dados da categoria"
         className="space-y-4"
@@ -40,11 +46,17 @@ export function CategoryForm({
           }
           if (canWrite)
             void mutation.run(() =>
-              api.categories.create({
-                name: name.trim(),
-                nature,
-                parent_public_id: parent || null,
-              }),
+              category
+                ? api.categories.update(category.public_id, {
+                    name: name.trim(),
+                    version: category.version,
+                    ...(nature !== category.nature ? { nature } : {}),
+                  })
+                : api.categories.create({
+                    name: name.trim(),
+                    nature,
+                    parent_public_id: parent || null,
+                  }),
             );
         }}
       >
@@ -79,6 +91,7 @@ export function CategoryForm({
             ))}
           </SelectField>
           <SelectField
+            disabled={Boolean(category)}
             label="Categoria superior"
             value={parent}
             onChange={(e) => setParent(e.target.value)}
