@@ -22,8 +22,15 @@ export function useFinancialQuery<T>(
     store.getSnapshot,
   );
   useEffect(() => {
-    void store.refresh();
-    return () => store.close();
+    // Start after parent scopes activate, including React StrictMode effect replay.
+    let active = true;
+    queueMicrotask(() => {
+      if (active) void store.refresh();
+    });
+    return () => {
+      active = false;
+      store.close();
+    };
   }, [store]);
   return { ...state, reload: store.refresh };
 }
