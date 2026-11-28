@@ -13,3 +13,7 @@ Em desktop, a Sidebar pode ser recolhida; em viewport abaixo de 64rem, o Menu ab
 As rotas e providers não devem conter novos dados financeiros em Server Components sem verificação de sessão no servidor. Features futuras usam PageContent e o escopo de requisições empresariais documentado em organizations.md.
 
 Testes verificam composição, rota ativa, recolhimento, navegação Next, identidade, logout, abertura móvel, Escape e devolução do foco. A validação real em desktop/mobile faz parte da tarefa integrada #75.
+
+## Rolagem em consultas longas
+
+O shell ocupa a altura dinâmica do viewport e restringe a rolagem vertical à região principal. Isso mantém os controles de consulta e paginação alcançáveis em dispositivos móveis, sem deslocamento entre o conteúdo e o alvo de toque durante a navegação. O componente AppShell do Bacurim UI continua reutilizado.

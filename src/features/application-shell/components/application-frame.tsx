@@ -16,6 +16,7 @@ export function ApplicationFrame({
 }) {
   return (
     <AppShell
+      className="h-dvh min-h-0! overflow-hidden [&_main]:min-h-0 [&_main]:overflow-y-auto"
       header={header}
       navigation={navigation}
       mobileNavigationOpen={mobileOpen}
