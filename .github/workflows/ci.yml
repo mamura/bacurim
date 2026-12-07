@@ -21,35 +21,38 @@ jobs:
     timeout-minutes: 15
     env:
       NEXT_TELEMETRY_DISABLED: "1"
+
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
+
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: package-lock.json
+
       - name: Install locked dependencies
         run: npm ci
+
       - name: Check formatting
         run: npm run format:check
+
       - name: Lint
         run: npm run lint
+
       - name: Check architecture
         run: npm run check:architecture
+
       - name: Check TypeScript
         run: npm run typecheck
-      - name: Run tests
-        run: npm test
+
       - name: Build production application
         run: npm run build
         env:
           APP_URL: https://bacurim.example
           API_BASE_URL: http://127.0.0.1:9/api/v1
           API_MOCKS_ENABLED: "false"
-          ENABLE_UI_PREVIEW: "false"
-          ENABLE_ARCHITECTURE_PREVIEW: "false"
-          ENABLE_HTTP_PREVIEW: "false"

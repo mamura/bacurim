@@ -1,8 +1,6 @@
+@import "../styles/fonts.css";
 @import "tailwindcss";
-@import "bacurim-ui/styles.css";
-
-/* Scan the installed, versioned package; no sibling checkout is required. */
-@source "../../node_modules/bacurim-ui";
+@import "../styles/index.css";
 
 .login-background-pattern {
   background-image: radial-gradient(
@@ -39,15 +37,10 @@
 
   10% {
     stroke-dashoffset: 1600;
-    opacity: 0;
-  }
-
-  45% {
-    stroke-dashoffset: 0;
     opacity: 1;
   }
 
-  65% {
+  45% {
     stroke-dashoffset: 0;
     opacity: 1;
   }

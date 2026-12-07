@@ -10,6 +10,9 @@ if (
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   allowedDevOrigins: ["bacurim.mamura.test"],
+  turbopack: {
+    root: process.cwd(),
+  },
 };
 
 export default nextConfig;

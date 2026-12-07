@@ -10,19 +10,13 @@ export default defineConfig([
   prettier,
   {
     files: ["**/*.{js,mjs,ts,tsx,mts}"],
-    plugins: { "simple-import-sort": simpleImportSort },
+    plugins: {
+      "simple-import-sort": simpleImportSort,
+    },
     rules: {
       "simple-import-sort/imports": "error",
       "simple-import-sort/exports": "error",
     },
   },
-  globalIgnores([
-    "playwright-report/**",
-    "test-results/**",
-    ".next/**",
-    "out/**",
-    "coverage/**",
-    "vendor/**",
-    "next-env.d.ts",
-  ]),
+  globalIgnores([".next/**", "out/**", "coverage/**", "next-env.d.ts"]),
 ]);
