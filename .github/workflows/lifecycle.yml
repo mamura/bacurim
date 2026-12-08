@@ -1,0 +1,63 @@
+name: Financial lifecycle
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lifecycle-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  lifecycle:
+    name: API-M3 integration and accessibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BACURIM_API_PATH: ${{ github.workspace }}/.e2e-api
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Checkout frontend
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Checkout pinned API-M3
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: mamura/bacurim-api
+          ref: fe42dbff4ff8a114c5cc1654f1ffc00b13a61f9c
+          path: .e2e-api
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Check test types
+        run: npx tsc --project tests/tsconfig.json
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start isolated backend
+        run: npm run lifecycle:up
+      - name: Verify real financial lifecycle
+        run: npm run test:lifecycle
+      - name: Backend diagnostics
+        if: failure()
+        run: docker compose -p bacurim-web-m3 -f tests/lifecycle/compose.yml logs --tail=60 api
+      - name: Save integration evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: web-m3-lifecycle
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Remove isolated backend
+        if: always()
+        run: npm run lifecycle:down

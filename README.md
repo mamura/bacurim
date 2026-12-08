@@ -262,3 +262,7 @@ A qualidade local usa npm run check. A suíte integrada usa npm run e2e:up, npm 
 ## WEB-M2 — Financial Management
 
 Contas, categorias, receitas/custos/despesas por competência, contas a receber e a pagar estão disponíveis no menu Financeiro da organização ativa. Consulte [a entrega WEB-M2](docs/web-m2-release.md) e [os contratos financeiros](docs/financial-management.md). Nenhum compromisso previsto é apresentado como caixa realizado.
+
+## Ciclo financeiro WEB-M3
+
+Componentes locais em shared/ui. A integração financeira e os comandos da suíte focada estão em [WEB-M3](docs/web-m3-release.md). Nenhum pacote bacurim-ui é necessário.
