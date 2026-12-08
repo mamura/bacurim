@@ -44,6 +44,7 @@ export interface EconomicEvent extends FinancialIdentity {
   origin: "manual";
   created_by: string;
   editable: boolean;
+  status: "active" | "cancelled";
 }
 export interface AccountInput {
   name: string;

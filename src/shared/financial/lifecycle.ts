@@ -183,7 +183,12 @@ export function createLifecycleServices(
       },
       "resource",
     );
-    if (!object(r.data?.data)) throw new ApiError("invalid-response");
+    if (!object(r.data?.data) || !uuid(r.data.data.public_id))
+      throw new ApiError("invalid-response");
+    if (/\/(receipts|payments)$/.test(path))
+      readLifecycle("realization", r.data.data);
+    if (path === "financial-transfers") readLifecycle("transfer", r.data.data);
+    if (path.endsWith("/reversal")) readLifecycle("movement", r.data.data);
     return r.data.data;
   }
   const id = encodeURIComponent;

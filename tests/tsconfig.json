@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "plugins": [], "incremental": false },
+  "include": [
+    "../next-env.d.ts",
+    "lifecycle/**/*.ts",
+    "../playwright.config.ts"
+  ],
+  "exclude": ["../node_modules"]
+}

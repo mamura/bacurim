@@ -43,8 +43,8 @@ test("operações usam exatamente a chave e o payload sem retry automático", as
     },
   });
   const body = { amount: "40.00", version: 1 };
-  await api.write("financial-commitments/" + id + "/receipts", body, id);
-  await api.write("financial-commitments/" + id + "/receipts", body, id);
+  await api.write("financial-commitments/" + id + "/cancellation", body, id);
+  await api.write("financial-commitments/" + id + "/cancellation", body, id);
   expect(calls[0]).toEqual(calls[1]);
   expect(calls[0]).toMatchObject({
     options: { retries: 0, headers: { "Idempotency-Key": id }, body },

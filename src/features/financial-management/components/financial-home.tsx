@@ -21,6 +21,16 @@ import Link from "next/link";
 
 export const financialLinks = [
   {
+    path: "cash",
+    title: "Caixa e transferências",
+    description: "Consulte saldos confirmados e transfira entre contas.",
+  },
+  {
+    path: "movements",
+    title: "Movimentações",
+    description: "Rastreie pagamentos, recebimentos e correções.",
+  },
+  {
     path: "events",
     title: "Eventos econômicos",
     description: "Consulte receitas, custos e despesas por competência.",
@@ -74,6 +84,11 @@ interface FinancialLinkAppearance {
 }
 
 const linkAppearance: Record<string, FinancialLinkAppearance> = {
+  cash: { icon: HandCoins, iconClassName: "bg-primary-soft text-primary" },
+  movements: {
+    icon: ClipboardList,
+    iconClassName: "bg-primary-soft text-primary",
+  },
   events: {
     icon: ClipboardList,
     iconClassName: "bg-primary-soft text-primary",

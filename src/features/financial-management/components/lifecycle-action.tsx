@@ -1,5 +1,7 @@
 "use client";
 import { financialError } from "@shared/financial/errors";
+import { cents } from "@shared/financial/lifecycle";
+import { formatMoney, parseMoney } from "@shared/financial/values";
 import { ApiError } from "@shared/http";
 import { Button } from "@shared/ui/button";
 import {
@@ -33,6 +35,7 @@ export function LifecycleAction({
   fields = [],
   fixed = {},
   onDone,
+  pendingAmount,
 }: {
   label: string;
   description: string;
@@ -40,8 +43,9 @@ export function LifecycleAction({
   fields?: OperationField[];
   fixed?: Record<string, string | number>;
   onDone: () => void;
+  pendingAmount?: string;
 }) {
-  const { api, canWrite } = useWorkspace();
+  const { api, canWrite, notify } = useWorkspace();
   const [open, setOpen] = useState(false);
   const [values, setValues] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -107,6 +111,7 @@ export function LifecycleAction({
       if (!mounted.current) return;
       intent.current = null;
       setOpen(false);
+      notify(label + ": operação confirmada. Dados atualizados com a API.");
       onDone();
     } catch (error) {
       if (!mounted.current) return;
@@ -208,6 +213,28 @@ export function LifecycleAction({
                 </FormField>
               ))}
             </fieldset>
+            {pendingAmount &&
+              parseMoney(values.amount ?? "") &&
+              cents(parseMoney(values.amount)!) <= cents(pendingAmount) && (
+                <p role="status">
+                  Saldo restante após esta operação:{" "}
+                  {formatMoney(
+                    (
+                      (cents(pendingAmount) -
+                        cents(parseMoney(values.amount)!)) /
+                      BigInt(100)
+                    ).toString() +
+                      "." +
+                      (
+                        (cents(pendingAmount) -
+                          cents(parseMoney(values.amount)!)) %
+                        BigInt(100)
+                      )
+                        .toString()
+                        .padStart(2, "0"),
+                  )}
+                </p>
+              )}
             {message && (
               <p ref={notice} tabIndex={-1} role="alert">
                 {message}

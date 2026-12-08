@@ -1,12 +1,16 @@
 "use client";
 import { financialError } from "@shared/financial/errors";
-import { useFinancialQuery } from "@shared/financial/use-financial";
+import {
+  allAccounts,
+  useFinancialQuery,
+} from "@shared/financial/use-financial";
 import { formatDate, formatMoney } from "@shared/financial/values";
 import { Button } from "@shared/ui/button";
 import { FormField } from "@shared/ui/form-field";
 import { Input } from "@shared/ui/input";
 import { PageContent } from "@shared/ui/page-content";
 import { Pagination } from "@shared/ui/pagination";
+import { NativeSelect } from "@shared/ui/select";
 import { DataTable, TableCell, TableRow } from "@shared/ui/table";
 import Link from "next/link";
 import { useCallback } from "react";
@@ -36,6 +40,11 @@ function Content() {
     [api, key],
   );
   const state = useFinancialQuery(load);
+  const loadAccounts = useCallback(
+    (signal: AbortSignal) => allAccounts(api, signal),
+    [api],
+  );
+  const accounts = useFinancialQuery(loadAccounts);
   return (
     <PageContent
       title="Movimentações"
@@ -60,15 +69,34 @@ function Content() {
           });
         }}
       >
-        <FormField label="Conta (identificador público)">
+        <FormField label="Conta">
           {(p) => (
-            <Input
+            <NativeSelect
               {...p}
               name="account"
+              key={query["filter[account_public_id]"] ?? "all"}
               defaultValue={query["filter[account_public_id]"] ?? ""}
-            />
+              disabled={accounts.status !== "ready"}
+            >
+              <option value="">Todas as contas</option>
+              {accounts.status === "ready" &&
+                accounts.data.map((a) => (
+                  <option key={a.public_id} value={a.public_id}>
+                    {a.name}
+                    {a.status === "inactive" ? " (inativa)" : ""}
+                  </option>
+                ))}
+            </NativeSelect>
           )}
         </FormField>
+        {accounts.status === "error" && (
+          <p role="alert">
+            Não foi possível carregar as contas.{" "}
+            <Button type="button" onClick={accounts.reload}>
+              Recarregar contas
+            </Button>
+          </p>
+        )}
         <FormField label="Data efetiva inicial">
           {(p) => (
             <Input
@@ -123,7 +151,11 @@ function Content() {
                   </TableCell>
                   <TableCell>{formatMoney(m.amount)}</TableCell>
                   <TableCell className="break-all">
-                    {m.account_public_id}
+                    {accounts.status === "ready"
+                      ? (accounts.data.find(
+                          (a) => a.public_id === m.account_public_id,
+                        )?.name ?? m.account_public_id)
+                      : m.account_public_id}
                   </TableCell>
                   <TableCell>
                     <Link

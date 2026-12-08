@@ -52,3 +52,21 @@ export async function allCategories(
   }
   return rows;
 }
+
+export async function allAccounts(
+  api: FinancialServices,
+  signal?: AbortSignal,
+) {
+  const first = await api.accounts.list(
+    { per_page: 100, sort: "name" },
+    signal,
+  );
+  const accounts = [...first.data];
+  for (let page = 2; page <= first.meta.last_page; page++)
+    accounts.push(
+      ...(
+        await api.accounts.list({ per_page: 100, sort: "name", page }, signal)
+      ).data,
+    );
+  return accounts;
+}

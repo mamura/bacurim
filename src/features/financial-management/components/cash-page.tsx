@@ -36,7 +36,7 @@ function Content() {
   const load = useCallback(
     async (signal: AbortSignal) => {
       const first = await api.accounts.list(
-        { "filter[status]": "all", per_page: 100, sort: "name" },
+        { per_page: 100, sort: "name" },
         signal,
       );
       const accounts = [...first.data];
@@ -44,7 +44,7 @@ function Content() {
         accounts.push(
           ...(
             await api.accounts.list(
-              { "filter[status]": "all", per_page: 100, sort: "name", page: p },
+              { per_page: 100, sort: "name", page: p },
               signal,
             )
           ).data,

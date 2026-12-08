@@ -187,7 +187,7 @@ function AccountsContent() {
           label: "Contas financeiras",
         },
       ]}
-      description="Locais onde sua empresa mantém recursos. O saldo será disponibilizado com as movimentações realizadas."
+      description="Locais onde sua empresa mantém recursos. Consulte saldos e transferências na área de caixa."
       actions={
         canWrite && (
           <Button

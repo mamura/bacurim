@@ -79,6 +79,7 @@ export function RealizationAction({
         (receipt ? "/receipts" : "/payments")
       }
       fixed={{ version: commitment.version }}
+      pendingAmount={commitment.pending_amount}
       fields={[
         {
           name: "account_public_id",

@@ -199,12 +199,10 @@ function DetailContent({ id }: EventDetailPageProps) {
         </Card>
       ) : (
         <div className="space-y-4">
-          {state.data.event.commitments.every(
-            (c) => c.status === "cancelled",
-          ) ? (
+          {state.data.event.status === "cancelled" ? (
             <Alert variant="info">
-              Os compromissos deste evento estão cancelados. Consulte a
-              auditoria para identificar o cancelamento do evento.
+              Evento cancelado. O histórico e os compromissos permanecem
+              consultáveis.
             </Alert>
           ) : (
             <LifecycleAction

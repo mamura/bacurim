@@ -94,6 +94,7 @@ function validResource(resource: Resource, x: unknown): boolean {
     x.origin === "manual" &&
     uuid(x.created_by) &&
     typeof x.editable === "boolean" &&
+    oneOf(x.status, ["active", "cancelled"]) &&
     Array.isArray(x.commitments) &&
     x.commitments.length > 0 &&
     x.commitments.every(
