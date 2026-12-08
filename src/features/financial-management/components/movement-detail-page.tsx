@@ -1,13 +1,18 @@
 "use client";
 import { financialError } from "@shared/financial/errors";
 import { useFinancialQuery } from "@shared/financial/use-financial";
-import { formatDate, formatMoney } from "@shared/financial/values";
+import {
+  formatDate,
+  formatMoney,
+  validCivilDate,
+} from "@shared/financial/values";
 import { Button } from "@shared/ui/button";
 import { Card, CardContent } from "@shared/ui/card";
 import { PageContent } from "@shared/ui/page-content";
 import Link from "next/link";
 import { useCallback } from "react";
 
+import { LifecycleAction } from "./lifecycle-action";
 import { movementLabels } from "./movements-page";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 export function MovementDetailPage({ id }: { id: string }) {
@@ -19,7 +24,29 @@ export function MovementDetailPage({ id }: { id: string }) {
 }
 function Content({ id }: { id: string }) {
   const { api, base } = useWorkspace();
-  const load = useCallback(() => api.lifecycle.movement(id), [api, id]);
+  const load = useCallback(async () => {
+    const movement = await api.lifecycle.movement(id);
+    const realization =
+      movement.origin === "receipt" || movement.origin === "payment"
+        ? await api.lifecycle.realization(movement.source_public_id)
+        : null;
+    const linked =
+      movement.origin === "reversal"
+        ? null
+        : await api.lifecycle.movements({
+            "filter[source_public_id]": movement.public_id,
+            per_page: 100,
+            sort: "effective_date",
+          });
+    return {
+      ...movement,
+      realization,
+      corrections:
+        linked?.data.filter(
+          (m) => m.reverses_public_id === movement.public_id,
+        ) ?? [],
+    };
+  }, [api, id]);
   const state = useFinancialQuery(load);
   return (
     <PageContent
@@ -39,6 +66,51 @@ function Content({ id }: { id: string }) {
       ) : (
         <Card>
           <CardContent className="space-y-4">
+            {state.data.realization && !state.data.realization.reversed && (
+              <LifecycleAction
+                label="Estornar movimento"
+                description={
+                  "Será criado um movimento oposto de " +
+                  formatMoney(state.data.amount) +
+                  " na mesma conta, preservando o original e reabrindo a parcela elegível do compromisso. Para substituir, registre uma nova realização após o estorno."
+                }
+                path={
+                  "financial-movements/" +
+                  encodeURIComponent(state.data.public_id) +
+                  "/reversal"
+                }
+                fields={[
+                  {
+                    name: "effective_date",
+                    label: "Data efetiva do estorno",
+                    type: "date",
+                    value: state.data.effective_date,
+                    validate: (v) =>
+                      validCivilDate(v)
+                        ? undefined
+                        : "Informe uma data válida.",
+                  },
+                  { name: "reason", label: "Motivo do estorno" },
+                ]}
+                onDone={state.reload}
+              />
+            )}
+            {state.data.realization?.reversed && (
+              <p role="status">
+                Realização estornada. O original foi preservado.
+              </p>
+            )}
+            {state.data.corrections.map((m) => (
+              <p key={m.public_id}>
+                <Link
+                  className="underline"
+                  href={base + "/movements/" + m.public_id}
+                >
+                  Consultar estorno — {formatDate(m.effective_date)} —{" "}
+                  {formatMoney(m.amount)}
+                </Link>
+              </p>
+            ))}
             <dl className="grid gap-4 sm:grid-cols-2">
               {Object.entries({
                 Tipo: movementLabels[state.data.origin],
