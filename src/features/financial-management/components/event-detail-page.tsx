@@ -31,6 +31,7 @@ import Link from "next/link";
 import { useCallback, useState } from "react";
 
 import { CommitmentTable } from "./commitment-table";
+import { LifecycleHistory } from "./lifecycle-history";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 
 interface EventDetailPageProps {
@@ -197,6 +198,11 @@ function DetailContent({ id }: EventDetailPageProps) {
         </Card>
       ) : (
         <div className="space-y-4">
+          <LifecycleHistory
+            key={state.data.event.version}
+            kind="economic-events"
+            id={state.data.event.public_id}
+          />
           {/* Resumo econômico */}
 
           <Card>

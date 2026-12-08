@@ -33,6 +33,7 @@ import {
 import Link from "next/link";
 import { useCallback } from "react";
 
+import { LifecycleHistory } from "./lifecycle-history";
 import { RealizationAction } from "./realization-action";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 
@@ -229,6 +230,11 @@ function DetailContent({ id }: CommitmentDetailPageProps) {
     >
       <div className="space-y-4">
         <RealizationAction commitment={commitment} onDone={state.reload} />
+        <LifecycleHistory
+          key={commitment.version}
+          kind="financial-commitments"
+          id={commitment.public_id}
+        />
         {/* Resumo financeiro */}
 
         <Card>

@@ -4,6 +4,9 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 const allowed = [
   "page",
+  "filter[account_public_id]",
+  "filter[effective_from]",
+  "filter[effective_to]",
   "sort",
   "filter[nature]",
   "filter[competence_from]",

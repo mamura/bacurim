@@ -75,6 +75,9 @@ export type CategoryUpdate = Partial<CategoryInput> & {
   status?: ResourceStatus;
 };
 export interface FinancialQuery {
+  "filter[account_public_id]"?: string;
+  "filter[effective_from]"?: string;
+  "filter[effective_to]"?: string;
   page?: number;
   per_page?: number;
   sort?: string;
