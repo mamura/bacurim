@@ -31,6 +31,7 @@ import Link from "next/link";
 import { useCallback, useState } from "react";
 
 import { CommitmentTable } from "./commitment-table";
+import { LifecycleAction } from "./lifecycle-action";
 import { LifecycleHistory } from "./lifecycle-history";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 
@@ -198,6 +199,27 @@ function DetailContent({ id }: EventDetailPageProps) {
         </Card>
       ) : (
         <div className="space-y-4">
+          {state.data.event.commitments.every(
+            (c) => c.status === "cancelled",
+          ) ? (
+            <Alert variant="info">
+              Os compromissos deste evento estão cancelados. Consulte a
+              auditoria para identificar o cancelamento do evento.
+            </Alert>
+          ) : (
+            <LifecycleAction
+              label="Cancelar evento"
+              description="O evento e seus compromissos ativos serão cancelados em conjunto. Realizações válidas precisam ser estornadas explicitamente antes desta operação; nada será apagado."
+              path={
+                "economic-events/" +
+                encodeURIComponent(state.data.event.public_id) +
+                "/cancellation"
+              }
+              fixed={{ version: state.data.event.version }}
+              fields={[{ name: "reason", label: "Motivo do cancelamento" }]}
+              onDone={state.reload}
+            />
+          )}
           <LifecycleHistory
             key={state.data.event.version}
             kind="economic-events"

@@ -1,6 +1,18 @@
 import { ApiError } from "@shared/http";
 
 const conflictMessages: Record<string, string> = {
+  "financial.balance_exceeded":
+    "O valor excede o pendente atual. Recarregue o compromisso e revise o valor.",
+  "financial.commitment_cancelled":
+    "Este compromisso está cancelado e não aceita realizações.",
+  "financial.account_inactive":
+    "A conta está inativa. Recarregue e escolha uma conta ativa.",
+  "financial.direction": "A operação não corresponde à direção do compromisso.",
+  "financial.idempotency_conflict":
+    "Esta chave já identifica outra operação. Recarregue e confira o histórico antes de uma nova decisão.",
+  "financial.realizations_require_reversal":
+    "Estorne explicitamente as realizações válidas antes de cancelar este evento.",
+
   "financial.concurrent_update":
     "Este registro foi alterado em outra sessão. Descarte as alterações e recarregue antes de editar novamente.",
 
