@@ -3,6 +3,7 @@
 import { financialError } from "@shared/financial/errors";
 import { useFinancialQuery } from "@shared/financial/use-financial";
 import {
+  commitmentStatusLabels,
   formatDate,
   formatMoney,
   natureLabels,
@@ -250,7 +251,7 @@ function DetailContent({ id }: CommitmentDetailPageProps) {
                 </dd>
 
                 <dd className="body-sm text-text-secondary">
-                  Valor previsto do compromisso.
+                  Valor original do compromisso.
                 </dd>
               </div>
 
@@ -307,7 +308,7 @@ function DetailContent({ id }: CommitmentDetailPageProps) {
                     aria-hidden="true"
                     className="size-2 shrink-0 rounded-full bg-warning"
                   />
-                  Pendente
+                  {commitmentStatusLabels[commitment.status]}
                 </dd>
               </div>
 
@@ -325,13 +326,17 @@ function DetailContent({ id }: CommitmentDetailPageProps) {
                 >
                   <TemporalIcon size={16} aria-hidden="true" />
 
-                  {isOverdue ? "Vencido" : "A vencer"}
+                  {commitment.temporal_status === null
+                    ? "Sem pendência ativa"
+                    : isOverdue
+                      ? "Vencido"
+                      : "A vencer"}
                 </dd>
               </div>
 
               <div className="space-y-1.5">
                 <dt className="body-sm text-text-secondary">
-                  Data de referência (UTC)
+                  Data de referência empresarial
                 </dt>
 
                 <dd className="font-medium tabular-nums text-text-primary">
@@ -414,9 +419,9 @@ function DetailContent({ id }: CommitmentDetailPageProps) {
         </Card>
 
         <Alert variant="info">
-          Um compromisso vencido continua pendente até que haja uma realização
-          registrada. Pagamentos e recebimentos serão disponibilizados na etapa
-          de movimentações financeiras.
+          Valor válido: {formatMoney(commitment.valid_amount)}. Realizado:{" "}
+          {formatMoney(commitment.realized_amount)}. Competência, vencimento e
+          data efetiva são independentes.
         </Alert>
       </div>
     </PageContent>

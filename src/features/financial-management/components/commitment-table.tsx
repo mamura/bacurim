@@ -5,6 +5,7 @@ import type {
   FinancialCommitment,
 } from "@shared/financial/contracts";
 import {
+  commitmentStatusLabels,
   formatDate,
   formatMoney,
   natureLabels,
@@ -43,6 +44,8 @@ export const commitmentHeaders: readonly DataTableHeader[] = [
     label: "Vencimento",
     className: "whitespace-nowrap",
   },
+  "Valor válido",
+  "Realizado",
   "Situação",
   {
     label: "Condição temporal",
@@ -107,13 +110,19 @@ export function CommitmentTable({ items, events = {} }: CommitmentTableProps) {
               {formatDate(commitment.due_date)}
             </TableCell>
 
+            <TableCell align="right">
+              {formatMoney(commitment.valid_amount)}
+            </TableCell>
+            <TableCell align="right">
+              {formatMoney(commitment.realized_amount)}
+            </TableCell>
             <TableCell>
               <span className="inline-flex items-center gap-2 whitespace-nowrap text-text-secondary">
                 <span
                   aria-hidden="true"
                   className="size-2 shrink-0 rounded-full bg-warning"
                 />
-                Pendente
+                {commitmentStatusLabels[commitment.status]}
               </span>
             </TableCell>
 
@@ -128,7 +137,11 @@ export function CommitmentTable({ items, events = {} }: CommitmentTableProps) {
                 >
                   <TemporalIcon size={14} aria-hidden="true" />
 
-                  {isOverdue ? "Vencido" : "A vencer"}
+                  {commitment.temporal_status === null
+                    ? "Sem pendência ativa"
+                    : isOverdue
+                      ? "Vencido"
+                      : "A vencer"}
                 </span>
 
                 <span className="block whitespace-nowrap body-sm text-text-secondary">
