@@ -18,5 +18,12 @@ export default defineConfig([
       "simple-import-sort/exports": "error",
     },
   },
-  globalIgnores([".next/**", "out/**", "coverage/**", "next-env.d.ts"]),
+  globalIgnores([
+    "playwright-report/**",
+    "test-results/**",
+    ".next/**",
+    "out/**",
+    "coverage/**",
+    "next-env.d.ts",
+  ]),
 ]);

@@ -14,7 +14,7 @@ import {
 import { FormField } from "@shared/ui/form-field";
 import { Input } from "@shared/ui/input";
 import { NativeSelect } from "@shared/ui/select";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useWorkspace } from "./workspace";
 
@@ -50,6 +50,14 @@ export function LifecycleAction({
   const [uncertain, setUncertain] = useState(false);
   const [conflict, setConflict] = useState(false);
   const guard = useRef(false);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+
   const intent = useRef<{
     key: string;
     body: Record<string, string | number>;
@@ -96,10 +104,12 @@ export function LifecycleAction({
     setMessage("");
     try {
       await api.lifecycle.write(path, intent.current.body, intent.current.key);
+      if (!mounted.current) return;
       intent.current = null;
       setOpen(false);
       onDone();
     } catch (error) {
+      if (!mounted.current) return;
       const unknown =
         !(error instanceof ApiError) ||
         ["network", "timeout", "invalid-response", "cancelled"].includes(
@@ -122,7 +132,7 @@ export function LifecycleAction({
       requestAnimationFrame(() => notice.current?.focus());
     } finally {
       guard.current = false;
-      setBusy(false);
+      if (mounted.current) setBusy(false);
     }
   }
   return (
@@ -130,7 +140,7 @@ export function LifecycleAction({
       open={open}
       onOpenChange={(value) => {
         if (busy) return;
-        if (value) reset();
+        if (value && !uncertain) reset();
         setOpen(value);
       }}
     >
