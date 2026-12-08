@@ -24,11 +24,13 @@ export interface FinancialCommitment extends FinancialIdentity {
   event_public_id: string;
   nature: CommitmentNature;
   expected_amount: string;
+  valid_amount: string;
+  realized_amount: string;
   pending_amount: string;
   currency: "BRL";
   due_date: string;
-  status: "pending";
-  temporal_status: "overdue" | "upcoming";
+  status: "pending" | "partially_realized" | "realized" | "cancelled";
+  temporal_status: "overdue" | "upcoming" | null;
   reference_date: string;
 }
 export interface EconomicEvent extends FinancialIdentity {

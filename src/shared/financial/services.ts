@@ -65,11 +65,19 @@ function validResource(resource: Resource, x: unknown): boolean {
       oneOf(x.nature, ["receivable", "payable"]) &&
       money(x.expected_amount) &&
       money(x.pending_amount) &&
+      money(x.valid_amount) &&
+      money(x.realized_amount) &&
       x.currency === "BRL" &&
       date(x.due_date) &&
       date(x.reference_date) &&
-      x.status === "pending" &&
-      oneOf(x.temporal_status, ["overdue", "upcoming"])
+      oneOf(x.status, [
+        "pending",
+        "partially_realized",
+        "realized",
+        "cancelled",
+      ]) &&
+      (x.temporal_status === null ||
+        oneOf(x.temporal_status, ["overdue", "upcoming"]))
     );
   return (
     text(x.description) &&

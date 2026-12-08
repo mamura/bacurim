@@ -7,8 +7,7 @@ export function parseMoney(input: string): string | null {
   return BigInt(whole + decimal.padEnd(2, "0")) > BigInt(0) ? normalized : null;
 }
 export function formatMoney(value: string): string {
-  if (!/^(0|[1-9][0-9]{0,15})\.[0-9]{2}$/.test(value))
-    return "Valor indisponível";
+  if (!/^-?(0|[1-9][0-9]*)\.[0-9]{2}$/.test(value)) return "Valor indisponível";
   const [whole, decimal] = value.split(".");
   return "R$ " + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + decimal;
 }
@@ -34,4 +33,11 @@ export const accountTypeLabels = {
   digital: "Digital",
   cash: "Caixa",
   other: "Outra",
+} as const;
+
+export const commitmentStatusLabels = {
+  pending: "Pendente",
+  partially_realized: "Parcialmente realizado",
+  realized: "Quitado",
+  cancelled: "Cancelado",
 } as const;
