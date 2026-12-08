@@ -19,6 +19,7 @@ import type {
   FinancialCommitment,
   FinancialQuery,
 } from "./contracts";
+import { createLifecycleServices } from "./lifecycle";
 import { validCivilDate } from "./values";
 type Resource =
   | "financial-accounts"
@@ -248,6 +249,12 @@ export function createFinancialServices(
         "economic-events/" + encodeURIComponent(id) + "/financial-commitments",
       ),
   };
-  return { accounts, categories, events, commitments };
+  return {
+    accounts,
+    categories,
+    events,
+    commitments,
+    lifecycle: createLifecycleServices(scope),
+  };
 }
 export type FinancialServices = ReturnType<typeof createFinancialServices>;

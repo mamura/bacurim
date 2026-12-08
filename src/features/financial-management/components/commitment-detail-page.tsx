@@ -33,6 +33,7 @@ import {
 import Link from "next/link";
 import { useCallback } from "react";
 
+import { RealizationAction } from "./realization-action";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 
 interface CommitmentDetailPageProps {
@@ -227,6 +228,7 @@ function DetailContent({ id }: CommitmentDetailPageProps) {
       }
     >
       <div className="space-y-4">
+        <RealizationAction commitment={commitment} onDone={state.reload} />
         {/* Resumo financeiro */}
 
         <Card>

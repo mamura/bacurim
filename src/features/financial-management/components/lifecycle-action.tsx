@@ -1,0 +1,224 @@
+"use client";
+import { financialError } from "@shared/financial/errors";
+import { ApiError } from "@shared/http";
+import { Button } from "@shared/ui/button";
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@shared/ui/dialog";
+import { FormField } from "@shared/ui/form-field";
+import { Input } from "@shared/ui/input";
+import { NativeSelect } from "@shared/ui/select";
+import { useRef, useState } from "react";
+
+import { useWorkspace } from "./workspace";
+
+export interface OperationField {
+  name: string;
+  label: string;
+  type?: "text" | "date";
+  value?: string;
+  options?: { value: string; label: string }[];
+  validate?: (v: string) => string | undefined;
+}
+export function LifecycleAction({
+  label,
+  description,
+  path,
+  fields = [],
+  fixed = {},
+  onDone,
+}: {
+  label: string;
+  description: string;
+  path: string;
+  fields?: OperationField[];
+  fixed?: Record<string, string | number>;
+  onDone: () => void;
+}) {
+  const { api, canWrite } = useWorkspace();
+  const [open, setOpen] = useState(false);
+  const [values, setValues] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [uncertain, setUncertain] = useState(false);
+  const [conflict, setConflict] = useState(false);
+  const guard = useRef(false);
+  const intent = useRef<{
+    key: string;
+    body: Record<string, string | number>;
+  } | null>(null);
+  const notice = useRef<HTMLParagraphElement>(null);
+  if (!canWrite) return null;
+  const reset = () => {
+    setValues(Object.fromEntries(fields.map((f) => [f.name, f.value ?? ""])));
+    setErrors({});
+    setMessage("");
+    setUncertain(false);
+    setConflict(false);
+    intent.current = null;
+  };
+  async function submit() {
+    if (guard.current) return;
+    if (!intent.current) {
+      const next: Record<string, string> = {};
+      for (const f of fields) {
+        const error = !values[f.name]?.trim()
+          ? "Preencha este campo."
+          : f.validate?.(values[f.name]);
+        if (error) next[f.name] = error;
+      }
+      setErrors(next);
+      if (Object.keys(next).length) {
+        setMessage("Revise os campos indicados.");
+        requestAnimationFrame(() => notice.current?.focus());
+        return;
+      }
+      intent.current = {
+        key: crypto.randomUUID(),
+        body: { ...fixed, ...values },
+      };
+    }
+    guard.current = true;
+    setBusy(true);
+    setMessage("");
+    try {
+      await api.lifecycle.write(path, intent.current.body, intent.current.key);
+      intent.current = null;
+      setOpen(false);
+      onDone();
+    } catch (error) {
+      const unknown =
+        !(error instanceof ApiError) ||
+        ["network", "timeout", "invalid-response", "cancelled"].includes(
+          error.kind,
+        ) ||
+        (error.status ?? 0) >= 500;
+      setUncertain(unknown);
+      setConflict(!unknown);
+      setMessage(
+        unknown
+          ? "Resultado ainda não confirmado. Repita a mesma operação para recuperar sua resposta; os campos e a chave foram preservados."
+          : financialError(error),
+      );
+      if (error instanceof ApiError)
+        setErrors(
+          Object.fromEntries(
+            Object.entries(error.fieldErrors).map(([k, v]) => [k, v.join(" ")]),
+          ),
+        );
+      requestAnimationFrame(() => notice.current?.focus());
+    } finally {
+      guard.current = false;
+      setBusy(false);
+    }
+  }
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(value) => {
+        if (busy) return;
+        if (value) reset();
+        setOpen(value);
+      }}
+    >
+      <DialogTrigger asChild>
+        <Button type="button" variant="outline">
+          {label}
+        </Button>
+      </DialogTrigger>
+      <DialogContent
+        closeOnEscape={!busy}
+        closeOnOutsideClick={!busy}
+        showCloseButton={!busy}
+      >
+        <DialogHeader>
+          <DialogTitle>{label}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
+        <DialogBody>
+          <form
+            className="space-y-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void submit();
+            }}
+          >
+            <fieldset
+              disabled={busy || uncertain || conflict}
+              className="space-y-4"
+            >
+              {fields.map((f) => (
+                <FormField
+                  key={f.name}
+                  label={f.label}
+                  required
+                  error={errors[f.name]}
+                >
+                  {(props) =>
+                    f.options ? (
+                      <NativeSelect
+                        {...props}
+                        value={values[f.name] ?? ""}
+                        onChange={(e) =>
+                          setValues({ ...values, [f.name]: e.target.value })
+                        }
+                      >
+                        <option value="">Selecione</option>
+                        {f.options.map((o) => (
+                          <option key={o.value} value={o.value}>
+                            {o.label}
+                          </option>
+                        ))}
+                      </NativeSelect>
+                    ) : (
+                      <Input
+                        {...props}
+                        type={f.type ?? "text"}
+                        maxLength={f.name === "reason" ? 255 : undefined}
+                        value={values[f.name] ?? ""}
+                        onChange={(e) =>
+                          setValues({ ...values, [f.name]: e.target.value })
+                        }
+                      />
+                    )
+                  }
+                </FormField>
+              ))}
+            </fieldset>
+            {message && (
+              <p ref={notice} tabIndex={-1} role="alert">
+                {message}
+              </p>
+            )}
+            {conflict ? (
+              <Button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  onDone();
+                }}
+              >
+                Recarregar dados atuais
+              </Button>
+            ) : (
+              <Button type="submit" disabled={busy}>
+                {busy
+                  ? "Enviando…"
+                  : uncertain
+                    ? "Repetir a mesma operação"
+                    : "Confirmar " + label.toLowerCase()}
+              </Button>
+            )}
+          </form>
+        </DialogBody>
+      </DialogContent>
+    </Dialog>
+  );
+}
