@@ -74,6 +74,12 @@ export function LifecycleAction({
           : f.validate?.(values[f.name]);
         if (error) next[f.name] = error;
       }
+      if (
+        values.source_account_public_id &&
+        values.source_account_public_id === values.destination_account_public_id
+      )
+        next.destination_account_public_id =
+          "Escolha uma conta diferente da origem.";
       setErrors(next);
       if (Object.keys(next).length) {
         setMessage("Revise os campos indicados.");
