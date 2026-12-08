@@ -62,25 +62,27 @@ export function RealizationAction({
     return (
       <p>Cadastre ou ative uma conta financeira para registrar a realização.</p>
     );
-  if (commitment.nature !== "receivable") return null;
+  const receipt = commitment.nature === "receivable";
   return (
     <LifecycleAction
-      label="Registrar recebimento"
+      label={receipt ? "Registrar recebimento" : "Registrar pagamento"}
       description={
-        "Será registrada uma entrada de caixa. Pendente: " +
+        (receipt
+          ? "Será registrada uma entrada de caixa. Pendente: "
+          : "Será registrada uma saída de caixa. Pendente: ") +
         formatMoney(commitment.pending_amount) +
         ". A competência será preservada."
       }
       path={
         "financial-commitments/" +
         encodeURIComponent(commitment.public_id) +
-        "/receipts"
+        (receipt ? "/receipts" : "/payments")
       }
       fixed={{ version: commitment.version }}
       fields={[
         {
           name: "account_public_id",
-          label: "Conta de crédito",
+          label: receipt ? "Conta de crédito" : "Conta de débito",
           options: state.data.map((a) => ({
             value: a.public_id,
             label: a.name,
