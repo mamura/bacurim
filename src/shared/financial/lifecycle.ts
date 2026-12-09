@@ -26,7 +26,14 @@ export interface Movement {
   amount: string;
   currency: "BRL";
   effective_date: string;
-  origin: "receipt" | "payment" | "transfer" | "reversal" | "opening";
+  origin:
+    | "receipt"
+    | "payment"
+    | "transfer"
+    | "reversal"
+    | "opening"
+    | "distribution"
+    | "distribution_return";
   source_public_id: string;
   reverses_public_id: string | null;
   reason: string | null;
@@ -116,9 +123,15 @@ function valid(kind: Kind, v: unknown): boolean {
   return (
     uuid(v.account_public_id) &&
     ["in", "out"].includes(String(v.direction)) &&
-    ["receipt", "payment", "transfer", "reversal", "opening"].includes(
-      String(v.origin),
-    ) &&
+    [
+      "receipt",
+      "payment",
+      "transfer",
+      "reversal",
+      "opening",
+      "distribution",
+      "distribution_return",
+    ].includes(String(v.origin)) &&
     uuid(v.source_public_id) &&
     (v.reverses_public_id === null || uuid(v.reverses_public_id)) &&
     (v.reason === null || typeof v.reason === "string")
@@ -170,13 +183,14 @@ export function createLifecycleServices(
   }
   async function write(
     path: string,
-    body: Record<string, string | number>,
+    body: Record<string, unknown>,
     key: string,
+    method: "POST" | "PATCH" = "POST",
   ) {
     const r = await scope.request<ApiResource<Record<string, unknown>>>(
       path,
       {
-        method: "POST",
+        method,
         body,
         headers: { "Idempotency-Key": key },
         retries: 0,

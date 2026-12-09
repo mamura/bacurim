@@ -20,6 +20,7 @@ import type {
   FinancialQuery,
 } from "./contracts";
 import { createLifecycleServices } from "./lifecycle";
+import { createPlanningServices } from "./planning";
 import { validCivilDate } from "./values";
 type Resource =
   | "financial-accounts"
@@ -91,7 +92,7 @@ function validResource(resource: Resource, x: unknown): boolean {
     text(x.category.name) &&
     x.category.nature === x.nature &&
     oneOf(x.category.status, ["active", "inactive"]) &&
-    x.origin === "manual" &&
+    oneOf(x.origin, ["manual", "import", "recurrence"]) &&
     uuid(x.created_by) &&
     typeof x.editable === "boolean" &&
     oneOf(x.status, ["active", "cancelled"]) &&
@@ -256,6 +257,7 @@ export function createFinancialServices(
     events,
     commitments,
     lifecycle: createLifecycleServices(scope),
+    planning: createPlanningServices(scope),
   };
 }
 export type FinancialServices = ReturnType<typeof createFinancialServices>;

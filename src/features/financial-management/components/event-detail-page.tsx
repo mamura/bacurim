@@ -31,6 +31,7 @@ import Link from "next/link";
 import { useCallback, useState } from "react";
 
 import { CommitmentTable } from "./commitment-table";
+import { InstallmentConfigurator } from "./installment-configurator";
 import { LifecycleAction } from "./lifecycle-action";
 import { LifecycleHistory } from "./lifecycle-history";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
@@ -199,6 +200,10 @@ function DetailContent({ id }: EventDetailPageProps) {
         </Card>
       ) : (
         <div className="space-y-4">
+          <InstallmentConfigurator
+            key={state.data.event.version}
+            event={state.data.event}
+          />
           {state.data.event.status === "cancelled" ? (
             <Alert variant="info">
               Evento cancelado. O histórico e os compromissos permanecem

@@ -36,12 +36,18 @@ export function LifecycleAction({
   fixed = {},
   onDone,
   pendingAmount,
+  onResult,
+  buildBody,
+  method,
 }: {
   label: string;
   description: string;
   path: string;
   fields?: OperationField[];
-  fixed?: Record<string, string | number>;
+  fixed?: Record<string, unknown>;
+  onResult?: (result: Record<string, unknown>) => void;
+  buildBody?: (values: Record<string, string>) => Record<string, unknown>;
+  method?: "POST" | "PATCH";
   onDone: () => void;
   pendingAmount?: string;
 }) {
@@ -64,7 +70,7 @@ export function LifecycleAction({
 
   const intent = useRef<{
     key: string;
-    body: Record<string, string | number>;
+    body: Record<string, unknown>;
   } | null>(null);
   const notice = useRef<HTMLParagraphElement>(null);
   if (!canWrite) return null;
@@ -100,18 +106,24 @@ export function LifecycleAction({
       }
       intent.current = {
         key: crypto.randomUUID(),
-        body: { ...fixed, ...values },
+        body: buildBody ? buildBody(values) : { ...fixed, ...values },
       };
     }
     guard.current = true;
     setBusy(true);
     setMessage("");
     try {
-      await api.lifecycle.write(path, intent.current.body, intent.current.key);
+      const result = await api.lifecycle.write(
+        path,
+        intent.current.body,
+        intent.current.key,
+        method,
+      );
       if (!mounted.current) return;
       intent.current = null;
       setOpen(false);
       notify(label + ": operação confirmada. Dados atualizados com a API.");
+      onResult?.(result);
       onDone();
     } catch (error) {
       if (!mounted.current) return;

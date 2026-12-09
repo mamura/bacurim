@@ -41,7 +41,7 @@ export interface EconomicEvent extends FinancialIdentity {
   competence_date: string;
   category: Pick<FinancialCategory, "public_id" | "name" | "nature" | "status">;
   commitments: FinancialCommitment[];
-  origin: "manual";
+  origin: "manual" | "import" | "recurrence";
   created_by: string;
   editable: boolean;
   status: "active" | "cancelled";

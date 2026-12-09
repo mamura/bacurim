@@ -23,6 +23,8 @@ export const movementLabels = {
   transfer: "Transferência",
   reversal: "Estorno",
   opening: "Abertura",
+  distribution: "Retirada do proprietário",
+  distribution_return: "Devolução de retirada",
 } as const;
 export function MovementsPage() {
   return (
