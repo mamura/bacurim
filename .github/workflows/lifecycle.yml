@@ -1,4 +1,4 @@
-name: Financial lifecycle
+name: Financial MVP
 on:
   push:
     branches: [master]
@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   lifecycle:
-    name: API-M3 integration and accessibility
+    name: API-M4 to M8 integration and accessibility
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-      - name: Checkout pinned API-M3
+      - name: Checkout pinned API-M4 to M8
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           repository: mamura/bacurim-api
@@ -52,7 +52,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: web-m3-lifecycle
+          name: web-mvp-integration
           path: |
             playwright-report/
             test-results/
