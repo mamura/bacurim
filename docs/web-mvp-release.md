@@ -28,11 +28,11 @@ npm run test:lifecycle
 npm run lifecycle:down
 ```
 
-36 cenários aprovados localmente, inclusive contra a saída standalone de produção: sessão/login, onboarding retomável, cadastros/realizações, resposta perdida e replay, concorrência/conflito, parcelas protegidas, recorrências/corte/término, CSV/XLSX, duplicatas/correção, competência versus caixa, transferência, forecast e troca de empresa com resposta atrasada.
+37 cenários aprovados localmente, inclusive contra a saída standalone de produção: sessão/login, onboarding retomável, cadastros/realizações, resposta perdida e replay, concorrência/conflito, parcelas protegidas, recorrências/corte/término, CSV/XLSX, duplicatas/correção, competência versus caixa, transferência, forecast e troca de empresa com resposta atrasada.
 
 Axe, teclado, foco e largura foram verificados em 390/768/1440px. Gráficos têm alternativa tabular com os mesmos valores; erros/estados não dependem de cor. Os testes financeiros mantêm decimais exatos e não tratam null como zero. Avaliação automatizada e revisão visual não equivalem a homologação completa com todas as tecnologias assistivas.
 
-Quality verifica formato, lint, arquitetura, tipos e build. Financial MVP fixa a API e executa as 36 verificações com PG/Redis descartáveis e navegador contra standalone. Web release artifact constrói a imagem e confere runtime sem privilégios, /health, assets e ausência de segredos/testes. Nenhum workflow publica imagem ou faz deploy produtivo.
+Quality verifica formato, lint, arquitetura, tipos e build. Financial MVP fixa a API e executa as 37 verificações com PG/Redis descartáveis e navegador contra standalone. Web release artifact constrói a imagem e confere runtime sem privilégios, /health, assets e ausência de segredos/testes. Nenhum workflow publica imagem ou faz deploy produtivo.
 
 ## Artefato e configuração
 
@@ -74,7 +74,7 @@ Responsável pela promoção produtiva: mantenedor mamura. Execução automatiza
 - [x] Cinco entregas e respectivas sub-issues implementadas e versionadas na master.
 - [x] Contratos reais de API-M4/M5/M6/M7, origens e qualidade preservados.
 - [x] Formato, lint, arquitetura, tipos e build aprovados.
-- [x] Regressão de 36 cenários e acessibilidade responsiva aprovadas localmente.
+- [x] Regressão de 37 cenários e acessibilidade responsiva aprovadas localmente.
 - [x] Artefato sem segredos/testes, processo sem privilégios e configuração validada.
 - [x] Staging isolado com TLS, sessão/CSRF, assets e leituras integradas.
 - [x] Rollback/re-promoção preservam fingerprints dos fatos.

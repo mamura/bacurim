@@ -87,14 +87,24 @@ export function ImportPreview({
       </p>
       {!filtered.length && <p>Nenhuma linha corresponde ao filtro.</p>}
       {filtered.slice((current - 1) * 20, current * 20).map((row) => {
-        const fields: OperationField[] = importFields
-          .filter((f) => f.name !== "currency")
-          .map((f) => ({
-            name: f.name,
-            label: f.label,
-            required: f.required,
-            value: row.candidate?.[f.name] ?? "",
-            ...(f.name === "nature"
+        const fields: OperationField[] = importFields.map((f) => ({
+          name: f.name,
+          label:
+            f.name === "currency"
+              ? "Moeda dos valores corrigidos (somente BRL)"
+              : f.label,
+          required: f.name === "currency" ? true : f.required,
+          value:
+            row.candidate?.[f.name] ?? (f.name === "currency" ? "BRL" : ""),
+          ...(f.name === "currency"
+            ? {
+                options: [{ value: "BRL", label: "BRL — valores em reais" }],
+                validate: (v: string) =>
+                  v === "BRL"
+                    ? undefined
+                    : "Apenas valores em BRL são aceitos; revise a origem antes de escolher a moeda.",
+              }
+            : f.name === "nature"
               ? {
                   options: [
                     { value: "income", label: "Receita" },
@@ -115,21 +125,21 @@ export function ImportPreview({
                         .map((a) => ({ value: a.public_id, label: a.name })),
                     }
                   : {}),
-            ...(f.name.endsWith("_date")
+          ...(f.name.endsWith("_date")
+            ? {
+                type: "date" as const,
+                validate: (v: string) =>
+                  validCivilDate(v) ? undefined : "Data inválida.",
+              }
+            : f.name === "amount"
               ? {
-                  type: "date" as const,
                   validate: (v: string) =>
-                    validCivilDate(v) ? undefined : "Data inválida.",
+                    parseMoney(v) === v
+                      ? undefined
+                      : "Informe valor positivo com duas casas decimais.",
                 }
-              : f.name === "amount"
-                ? {
-                    validate: (v: string) =>
-                      parseMoney(v) === v
-                        ? undefined
-                        : "Informe valor positivo com duas casas decimais.",
-                  }
-                : {}),
-          }));
+              : {}),
+        }));
         if (row.possible_duplicate)
           fields.push({
             name: "accept_duplicate",
@@ -214,14 +224,9 @@ export function ImportPreview({
                   buildBody={(values) => ({
                     version: batch.version,
                     candidate: {
-                      currency: "BRL",
                       ...Object.fromEntries(
                         importFields
-                          .filter(
-                            (f) =>
-                              f.name !== "currency" &&
-                              (f.required || values[f.name]?.trim()),
-                          )
+                          .filter((f) => f.required || values[f.name]?.trim())
                           .map((f) => [f.name, values[f.name]?.trim() ?? ""]),
                       ),
                     },

@@ -75,7 +75,7 @@ test("CSV mapeia, corrige, revisa duplicata e recupera confirmação sem duplica
     .getByRole("button", { name: "Corrigir linha 3", exact: true })
     .click();
   let dialog = page.getByRole("dialog");
-  await dialog.getByLabel("Valor", { exact: false }).fill("12.00");
+  await dialog.getByRole("textbox", { name: /^Valor/ }).fill("12.00");
   await dialog
     .getByRole("button", { name: "Confirmar corrigir linha 3", exact: true })
     .click();
@@ -262,4 +262,63 @@ test("XLSX recupera upload incerto com a mesma chave e rejeita fórmulas", async
   await expect(
     page.getByRole("alert").filter({ hasText: "Arquivo inválido" }),
   ).toBeVisible();
+});
+
+test("correção exige escolha explícita de BRL para moeda não suportada", async ({
+  page,
+  context,
+}) => {
+  await auth(context);
+  const { category } = await seed(context);
+  await page.goto("/app/organizations/" + A + "/financial/imports");
+  await page.getByLabel("Arquivo CSV ou XLSX").setInputFiles({
+    name: "moeda.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(
+      "description,nature,amount,competence_date,due_date,category_public_id,currency\nMoeda externa,income,10.00,2026-12-09,2026-12-30," +
+        category.public_id +
+        ",USD",
+    ),
+  });
+  await page
+    .getByRole("button", { name: "Enviar para revisão", exact: true })
+    .click();
+  for (const [field, label] of Object.entries({ ...labels, currency: "Moeda" }))
+    await page
+      .getByLabel("Coluna: " + label, { exact: true })
+      .selectOption(field);
+  await page
+    .getByRole("button", {
+      name: "Salvar mapeamento e recalcular prévia",
+      exact: true,
+    })
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", {
+      name: "Confirmar salvar mapeamento e recalcular prévia",
+      exact: true,
+    })
+    .click();
+  await page
+    .getByRole("button", { name: "Corrigir linha 2", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog"),
+    currency = dialog.getByLabel("Moeda dos valores corrigidos (somente BRL)");
+  await expect(currency).toHaveValue("");
+  await dialog
+    .getByRole("button", { name: "Confirmar corrigir linha 2", exact: true })
+    .click();
+  await expect(dialog).toBeVisible();
+  await currency.selectOption("BRL");
+  await dialog
+    .getByRole("button", { name: "Confirmar corrigir linha 2", exact: true })
+    .click();
+  await expect(dialog).not.toBeVisible();
+  const id = page.url().split("/").pop()!;
+  const row = (
+    await (await request(context, prefix() + "/imports/" + id + "/rows")).json()
+  ).data[0];
+  expect(row.candidate.currency).toBe("BRL");
+  expect(row.status).toBe("ready");
 });

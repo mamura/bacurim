@@ -13,6 +13,6 @@ npm run test:lifecycle
 npm run lifecycle:down
 ```
 
-São 36 cenários: autenticação/sessão, onboarding, permissões/empresas, cadastros/realizações, reenvio/conflito, parcelamento, recorrência, CSV/XLSX, relatórios, forecast e WCAG/teclado/foco/mobile. O servidor de teste usa a saída standalone de produção com assets copiados, sem reaproveitar servidor já aberto.
+São 37 cenários: autenticação/sessão, onboarding, permissões/empresas, cadastros/realizações, reenvio/conflito, parcelamento, recorrência, CSV/XLSX, relatórios, forecast e WCAG/teclado/foco/mobile. O servidor de teste usa a saída standalone de produção com assets copiados, sem reaproveitar servidor já aberto.
 
 Relatórios e traces ficam em playwright-report/test-results, fora do Git e da imagem. Não imprimir cookies ou payloads de traces. Nenhum teste pode executar reset contra desenvolvimento/staging/produção. O ensaio de release usa outro projeto e seeder com guardas próprios, descrito em [WEB-MVP](web-mvp-release.md).
