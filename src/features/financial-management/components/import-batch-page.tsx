@@ -4,11 +4,12 @@ import {
   allCategories,
   useFinancialQuery,
 } from "@shared/financial/use-financial";
+import { ApiError } from "@shared/http";
 import { PageContent } from "@shared/ui/page-content";
-import { Pagination } from "@shared/ui/pagination";
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 
 import { ImportMappingEditor } from "./import-mapping";
+import { ImportPreview } from "./import-preview";
 import { QueryNotice } from "./query-notice";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 export function ImportBatchPage({ id }: { id: string }) {
@@ -20,25 +21,52 @@ export function ImportBatchPage({ id }: { id: string }) {
 }
 function Content({ id }: { id: string }) {
   const { api, base } = useWorkspace();
-  const [page, setPage] = useState(1);
+
   const load = useCallback(
-    async (signal: AbortSignal) => ({
-      batch: await api.planning.get(
+    async (signal: AbortSignal) => {
+      const batch = await api.planning.get(
         "batch",
         "imports/" + encodeURIComponent(id),
         {},
         signal,
-      ),
-      categories: await allCategories(api, signal),
-      accounts: await allAccounts(api, signal),
-      rows: await api.planning.list(
-        "row",
-        "imports/" + encodeURIComponent(id) + "/rows",
-        { page },
+      );
+      const [first, categories, accounts] = await Promise.all([
+        api.planning.list(
+          "row",
+          "imports/" + encodeURIComponent(id) + "/rows",
+          { per_page: 100 },
+          signal,
+        ),
+        allCategories(api, signal),
+        allAccounts(api, signal),
+      ]);
+      const rows = [...first.data];
+      if (first.meta.last_page > 10) throw new ApiError("invalid-response");
+      for (let page = 2; page <= first.meta.last_page; page++)
+        rows.push(
+          ...(
+            await api.planning.list(
+              "row",
+              "imports/" + encodeURIComponent(id) + "/rows",
+              { page, per_page: 100 },
+              signal,
+            )
+          ).data,
+        );
+      const latest = await api.planning.get(
+        "batch",
+        "imports/" + encodeURIComponent(id),
+        {},
         signal,
-      ),
-    }),
-    [api, id, page],
+      );
+      if (latest.version !== batch.version)
+        throw new ApiError("http", {
+          status: 409,
+          code: "import.concurrent_update",
+        });
+      return { batch, rows, categories, accounts };
+    },
+    [api, id],
   );
   const state = useFinancialQuery(load);
   return (
@@ -56,7 +84,7 @@ function Content({ id }: { id: string }) {
           <ImportMappingEditor
             key={state.data.batch.version}
             batch={state.data.batch}
-            rows={state.data.rows.data}
+            rows={state.data.rows}
             categories={state.data.categories}
             accounts={state.data.accounts}
             reload={state.reload}
@@ -72,11 +100,12 @@ function Content({ id }: { id: string }) {
             {Object.values(state.data.batch.counts).reduce((a, b) => a + b, 0)}.
             Revisar não cria lançamentos.
           </p>
-          <Pagination
-            page={state.data.rows.meta.current_page}
-            last={state.data.rows.meta.last_page}
-            total={state.data.rows.meta.total}
-            onPage={setPage}
+          <ImportPreview
+            batch={state.data.batch}
+            rows={state.data.rows}
+            categories={state.data.categories}
+            accounts={state.data.accounts}
+            reload={state.reload}
           />
         </div>
       )}

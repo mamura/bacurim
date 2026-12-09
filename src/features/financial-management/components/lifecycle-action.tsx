@@ -22,6 +22,7 @@ import { useWorkspace } from "./workspace";
 
 export interface OperationField {
   name: string;
+  required?: boolean;
   label: string;
   type?: "text" | "date";
   value?: string;
@@ -88,7 +89,9 @@ export function LifecycleAction({
       const next: Record<string, string> = {};
       for (const f of fields) {
         const error = !values[f.name]?.trim()
-          ? "Preencha este campo."
+          ? f.required === false
+            ? undefined
+            : "Preencha este campo."
           : f.validate?.(values[f.name]);
         if (error) next[f.name] = error;
       }
