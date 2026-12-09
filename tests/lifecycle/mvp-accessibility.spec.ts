@@ -71,6 +71,18 @@ for (const width of [390, 768, 1440])
       await expect(
         page.getByRole("heading", { name: "Financeiro", exact: true }),
       ).toBeVisible();
+      await expect(
+        page.getByRole("link", {
+          name: "Retomar primeiros passos",
+          exact: true,
+        }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", {
+          name: "Importar e revisar dados",
+          exact: true,
+        }),
+      ).toBeVisible();
       await page.screenshot({ path: info.outputPath("mvp-" + width + ".png") });
     },
   );

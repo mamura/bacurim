@@ -3,6 +3,7 @@
 import { useAccess } from "@shared/access/use-access";
 import { useActiveOrganization } from "@shared/organizations/active-organization";
 import { organizationPath } from "@shared/organizations/resolution";
+import { buttonClassName } from "@shared/ui/button";
 import { Card, CardContent } from "@shared/ui/card";
 import { PageContent } from "@shared/ui/page-content";
 import {
@@ -188,11 +189,20 @@ const registrationLinks = financialLinks.filter((item) =>
 );
 
 const monitoringLinks = financialLinks.filter((item) =>
-  ["events", "receivables", "payables"].includes(item.path),
+  [
+    "events",
+    "receivables",
+    "payables",
+    "cash",
+    "movements",
+    "reports/result",
+    "reports/cash",
+    "forecast",
+  ].includes(item.path),
 );
 
 const configurationLinks = financialLinks.filter((item) =>
-  ["categories", "accounts"].includes(item.path),
+  ["setup", "categories", "accounts", "recurrences"].includes(item.path),
 );
 
 export function FinancialHome() {
@@ -214,6 +224,22 @@ export function FinancialHome() {
       description="Organize receitas, custos e despesas por competência. Acompanhe os compromissos sem confundir previsões com movimentações de caixa."
     >
       <div className="space-y-8">
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href={base + "/setup"}
+            className={buttonClassName({ variant: "outline" })}
+          >
+            Retomar primeiros passos
+          </Link>
+          {canWrite && (
+            <Link
+              href={base + "/imports"}
+              className={buttonClassName({ variant: "outline" })}
+            >
+              Importar e revisar dados
+            </Link>
+          )}
+        </div>
         {/* Registro econômico */}
 
         {canWrite && (

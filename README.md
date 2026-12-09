@@ -266,3 +266,7 @@ Contas, categorias, receitas/custos/despesas por competência, contas a receber 
 ## Ciclo financeiro WEB-M3
 
 Componentes locais em shared/ui. A integração financeira e os comandos da suíte focada estão em [WEB-M3](docs/web-m3-release.md). Nenhum pacote bacurim-ui é necessário.
+
+## MVP WEB-M4 a WEB-M8
+
+Parcelamentos, recorrências, importação, indicadores, projeção e onboarding estão integrados à API real. Consulte [release e checklist do MVP](docs/web-mvp-release.md), [testes atuais](docs/testing.md) e [CI](docs/continuous-integration.md). O artefato é standalone e a homologação/rollback são isolados.
