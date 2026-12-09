@@ -1,0 +1,50 @@
+name: Web release artifact
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: web-artifact-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  artifact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Build immutable candidate
+        run: |
+          docker build -f deploy/Dockerfile --build-arg NEXT_PUBLIC_API_ORIGIN=https://api-bacurim.web-stage.test:9443 --build-arg RELEASE_VERSION=0.8.0-rc.1 --build-arg SOURCE_REVISION="$GITHUB_SHA" -t bacurim-web:candidate .
+          docker image inspect bacurim-web:candidate --format '{{.Id}}' > web-image-id.txt
+      - name: Start constrained runtime
+        run: |
+          docker run -d --name web-candidate --read-only --tmpfs /tmp:uid=1000,gid=1000 --tmpfs /app/.next/cache:uid=1000,gid=1000 --cap-drop ALL --security-opt no-new-privileges -e APP_URL=https://web-bacurim.web-stage.test:9443 -e API_BASE_URL=http://api/api/v1 -p 127.0.0.1:3100:3000 bacurim-web:candidate
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3100/health > web-health.json; then break; fi
+            sleep 1
+          done
+          grep -q '"status":"ok"' web-health.json
+      - name: Check artifact boundaries and routes
+        run: |
+          docker exec web-candidate sh -c 'test ! -f .env && test ! -d tests && test ! -d .git'
+          curl --fail --silent http://127.0.0.1:3100/login > /tmp/web-login.html
+          grep -q '/_next/static/' /tmp/web-login.html
+          docker inspect web-candidate --format '{{.Config.User}}' | grep -q node
+      - name: Preserve artifact evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: web-release-artifact
+          path: |
+            web-image-id.txt
+            web-health.json
+          retention-days: 7
+      - name: Remove candidate runtime
+        if: always()
+        run: docker rm -f web-candidate || true

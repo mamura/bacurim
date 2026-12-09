@@ -7,7 +7,7 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: { baseURL: "http://127.0.0.1:3100", trace: "retain-on-failure" },
   webServer: {
-    command: "npm run build && npm run start -- --port 3100",
+    command: "npm run build && node scripts/start-production-test.mjs",
     wait: { stdout: /Ready in/ },
     reuseExistingServer: false,
     timeout: 120000,

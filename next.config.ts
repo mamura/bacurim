@@ -9,6 +9,7 @@ if (
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  output: "standalone",
   allowedDevOrigins: ["bacurim.mamura.test"],
   turbopack: {
     root: process.cwd(),

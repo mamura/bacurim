@@ -1,0 +1,74 @@
+name: bacurim-web-release
+services:
+  web:
+    image: ${WEB_IMAGE:?Immutable web image required}
+    environment:
+      APP_URL: https://web-bacurim.web-stage.test:9443
+      API_BASE_URL: http://api/api/v1
+      API_MOCKS_ENABLED: "false"
+    read_only: true
+    tmpfs:
+      ["/tmp:uid=1000,gid=1000,mode=1777", "/app/.next/cache:uid=1000,gid=1000"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks:
+      isolated:
+        ipv4_address: 10.89.77.4
+  api:
+    image: ${API_IMAGE:?Immutable API image required}
+    env_file: ${STAGE_ENV:?Runtime environment file required}
+    read_only: true
+    tmpfs:
+      [
+        "/tmp:uid=33,gid=33,mode=1777",
+        "/var/www/html/storage:uid=33,gid=33,mode=0770",
+        "/var/www/html/bootstrap/cache:uid=33,gid=33,mode=0770",
+      ]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    networks:
+      isolated:
+        ipv4_address: 10.89.77.3
+  postgres:
+    image: postgres:18.6
+    env_file: ${STAGE_ENV}
+    volumes: [stage-postgres:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bacurim -d bacurim_web_stage"]
+      interval: 3s
+      retries: 30
+    networks:
+      isolated:
+        ipv4_address: 10.89.77.10
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    tmpfs: [/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 30
+    networks:
+      isolated:
+        ipv4_address: 10.89.77.11
+  gateway:
+    image: nginx:stable-alpine
+    ports: ["127.0.0.1:9443:443"]
+    volumes:
+      - ./gateway.conf:/etc/nginx/nginx.conf:ro
+      - ${STAGE_CERTS:?Certificate directory required}:/certs:ro
+    depends_on:
+      web: { condition: service_healthy }
+      api: { condition: service_healthy }
+    networks:
+      isolated:
+        ipv4_address: 10.89.77.2
+networks:
+  isolated:
+    ipam:
+      config: [{ subnet: 10.89.77.0/24 }]
+volumes:
+  stage-postgres:

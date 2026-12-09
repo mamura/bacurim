@@ -1,0 +1,16 @@
+.git
+node_modules
+.next
+.env*
+tests
+test-results
+playwright-report
+coverage
+docs
+*.log
+*.tsbuildinfo
+.e2e-api
+
+__pycache__
+*.pyc
+deploy/release-evidence.json
