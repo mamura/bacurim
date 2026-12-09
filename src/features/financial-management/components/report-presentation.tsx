@@ -10,7 +10,7 @@ export function Metrics({
   describedBy?: string;
 }) {
   return (
-    <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {Object.entries(items).map(([label, value]) => (
         <div
           key={label}
@@ -19,13 +19,15 @@ export function Metrics({
           aria-describedby={describedBy}
           className="rounded border border-border bg-surface p-4"
         >
-          <dt className="text-sm">{label} (BRL)</dt>
-          <dd className="heading-lg break-words tabular-nums">
-            {maybeMoney(value)}
-          </dd>
+          <dl>
+            <dt className="text-sm">{label} (BRL)</dt>
+            <dd className="heading-lg break-words tabular-nums">
+              {maybeMoney(value)}
+            </dd>
+          </dl>
         </div>
       ))}
-    </dl>
+    </div>
   );
 }
 export function PeriodLabel({
