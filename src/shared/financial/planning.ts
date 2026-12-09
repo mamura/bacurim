@@ -138,8 +138,8 @@ export interface ForecastMonth {
   expected_inflows: string | null;
   expected_outflows: string | null;
   closing_balance: string | null;
-  overdue_inflows: string;
-  overdue_outflows: string;
+  overdue_inflows: string | null;
+  overdue_outflows: string | null;
   source_count: number;
   quality: Quality;
 }
@@ -280,18 +280,24 @@ function valid(kind: Kind, v: unknown): boolean {
     return (
       nullableAmount(v.initial_balance) &&
       nullableAmount(v.known_initial_balance) &&
+      v.horizon_months === 12 &&
+      Array.isArray(v.opening_sources) &&
       Array.isArray(v.months) &&
       v.months.length === 12 &&
       v.months.every(
-        (m) =>
+        (m, i) =>
           isObject(m) &&
-          text(m.month) &&
+          m.month ===
+            monthlyDate(String(v.reference_date).slice(0, 7) + "-01", i).slice(
+              0,
+              7,
+            ) &&
           date(m.from) &&
           date(m.through) &&
           nullableAmount(m.opening_balance) &&
           nullableAmount(m.closing_balance) &&
-          amount(m.inflows) &&
-          amount(m.outflows),
+          nullableAmount(m.expected_inflows) &&
+          nullableAmount(m.expected_outflows),
       )
     );
   if (

@@ -1,0 +1,94 @@
+"use client";
+import {
+  allAccounts,
+  useFinancialQuery,
+} from "@shared/financial/use-financial";
+import { formatDate } from "@shared/financial/values";
+import { PageContent } from "@shared/ui/page-content";
+import { useCallback } from "react";
+
+import { DataQuality } from "./data-quality";
+import { QueryNotice } from "./query-notice";
+import { maybeMoney, Metrics } from "./report-presentation";
+import { FinancialWorkspace, useWorkspace } from "./workspace";
+export function ForecastPage() {
+  return (
+    <FinancialWorkspace>
+      <Content />
+    </FinancialWorkspace>
+  );
+}
+function Content() {
+  const { api, base } = useWorkspace();
+  const load = useCallback(
+    async (signal: AbortSignal) => {
+      const [forecast, accounts] = await Promise.all([
+        api.planning.get("forecast", "forecast", {}, signal),
+        allAccounts(api, signal),
+      ]);
+      return { forecast, accounts };
+    },
+    [api],
+  );
+  const state = useFinancialQuery(load);
+  return (
+    <PageContent
+      title="Projeção financeira"
+      breadcrumbs={[{ label: "Financeiro", href: base }, { label: "Projeção" }]}
+      description="Expectativa dos próximos 12 períodos mensais, derivada dos fatos conhecidos. Projeção não é fluxo realizado nem garantia de recebimento."
+    >
+      <QueryNotice state={state} reload={state.reload} />
+      {state.status === "ready" && (
+        <div className="space-y-6">
+          <p>
+            Referência empresarial definida pela API:{" "}
+            {formatDate(state.data.forecast.reference_date)}. Moeda: BRL.
+            Horizonte: {state.data.forecast.horizon_months} meses, até{" "}
+            {formatDate(state.data.forecast.months[11].through)}.
+          </p>
+          <DataQuality
+            id="forecast-quality"
+            quality={state.data.forecast.quality}
+            label="projeção"
+          />
+          <Metrics
+            describedBy="forecast-quality"
+            items={{
+              "Posição inicial completa": state.data.forecast.initial_balance,
+              "Parte conhecida da posição inicial":
+                state.data.forecast.known_initial_balance,
+            }}
+          />
+          <section className="space-y-3">
+            <h2 className="heading-md">Origem da posição inicial</h2>
+            {!state.data.forecast.opening_sources.length && (
+              <p>
+                Nenhuma conta disponível para estabelecer a posição inicial.
+              </p>
+            )}
+            <ul className="space-y-2">
+              {state.data.forecast.opening_sources.map((s) => (
+                <li key={s.account_public_id}>
+                  {state.data.accounts.find(
+                    (a) => a.public_id === s.account_public_id,
+                  )?.name ?? "Conta financeira"}
+                  : {maybeMoney(s.balance)} ·{" "}
+                  {s.opening_date
+                    ? "abertura em " + formatDate(s.opening_date)
+                    : "abertura não confirmada"}
+                </li>
+              ))}
+            </ul>
+          </section>
+          <ol className="space-y-2">
+            {state.data.forecast.months.map((m) => (
+              <li key={m.month}>
+                {m.month}: {formatDate(m.from)} a {formatDate(m.through)}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </PageContent>
+  );
+}
