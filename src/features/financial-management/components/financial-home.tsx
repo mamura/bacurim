@@ -21,6 +21,37 @@ import Link from "next/link";
 
 export const financialLinks = [
   {
+    path: "setup",
+    title: "Primeiros passos",
+    description: "Retome a configuração financeira desta empresa.",
+  },
+  {
+    path: "reports/result",
+    title: "Resultado por competência",
+    description: "Consulte resultado e composição por período.",
+  },
+  {
+    path: "reports/cash",
+    title: "Fluxo realizado",
+    description: "Acompanhe movimentos efetivos e posição por conta.",
+  },
+  {
+    path: "forecast",
+    title: "Projeção financeira",
+    description: "Consulte os 12 meses previstos e suas origens.",
+  },
+  {
+    path: "recurrences",
+    title: "Recorrências",
+    description: "Configure e revise regras e ocorrências.",
+  },
+  {
+    path: "imports",
+    title: "Importação assistida",
+    description: "Envie, mapeie e revise dados antes de confirmar.",
+  },
+
+  {
     path: "cash",
     title: "Caixa e transferências",
     description: "Consulte saldos confirmados e transfira entre contas.",
@@ -84,6 +115,28 @@ interface FinancialLinkAppearance {
 }
 
 const linkAppearance: Record<string, FinancialLinkAppearance> = {
+  setup: { icon: ClipboardList, iconClassName: "bg-primary-soft text-primary" },
+  "reports/result": {
+    icon: HandCoins,
+    iconClassName: "bg-primary-soft text-primary",
+  },
+  "reports/cash": {
+    icon: Wallet,
+    iconClassName: "bg-primary-soft text-primary",
+  },
+  forecast: {
+    icon: CalendarClock,
+    iconClassName: "bg-primary-soft text-primary",
+  },
+  recurrences: {
+    icon: CalendarClock,
+    iconClassName: "bg-primary-soft text-primary",
+  },
+  imports: {
+    icon: ClipboardList,
+    iconClassName: "bg-primary-soft text-primary",
+  },
+
   cash: { icon: HandCoins, iconClassName: "bg-primary-soft text-primary" },
   movements: {
     icon: ClipboardList,
