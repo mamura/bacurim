@@ -5,9 +5,11 @@ import {
 } from "@shared/financial/use-financial";
 import { formatDate } from "@shared/financial/values";
 import { PageContent } from "@shared/ui/page-content";
+import { useSearchParams } from "next/navigation";
 import { useCallback } from "react";
 
 import { DataQuality } from "./data-quality";
+import { ForecastSources } from "./forecast-sources";
 import { ForecastVisualization } from "./forecast-visualization";
 import { QueryNotice } from "./query-notice";
 import { maybeMoney, Metrics } from "./report-presentation";
@@ -21,6 +23,7 @@ export function ForecastPage() {
 }
 function Content() {
   const { api, base } = useWorkspace();
+  const month = useSearchParams().get("month");
   const load = useCallback(
     async (signal: AbortSignal) => {
       const [forecast, accounts] = await Promise.all([
@@ -82,6 +85,11 @@ function Content() {
             </ul>
           </section>
           <ForecastVisualization forecast={state.data.forecast} />
+          <ForecastSources
+            key={month ?? state.data.forecast.months[0].month}
+            forecast={state.data.forecast}
+            month={month ?? state.data.forecast.months[0].month}
+          />
         </div>
       )}
     </PageContent>
