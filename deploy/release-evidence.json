@@ -1,0 +1,50 @@
+{
+  "executed_at": "2026-12-09T14:46:55.368984+00:00",
+  "scope": "isolated local TLS staging, synthetic data",
+  "source_revision": "b781c5788d720070e8a8a9b65a6fec606b7675af",
+  "previous_application_revision": "f69bfa665a5707c8a0151be6d3c47506cd0774a2",
+  "previous_packaging_backport": true,
+  "api_image": "sha256:07cee750ea92b4ac3194cfd6d8d31433d87c3ad048119af7ed4013ae8b1dd767",
+  "candidate_image": "sha256:c411c1ff7a0382e396669ce4bbb851b69bc8878f697aa8e44667b0f8e0e38497",
+  "previous_image": "sha256:93a76dc66c7283cd73773d512a055d4ac694c801e93582e2c15a46da9248b0f5",
+  "candidate": {
+    "version": "0.8.0-rc.1",
+    "health": true,
+    "assets": 10,
+    "session": true,
+    "financial_routes": true,
+    "reports_and_forecast": true,
+    "facts_unchanged": true
+  },
+  "rollback": {
+    "version": "0.7.0-rehearsal",
+    "health": true,
+    "assets": 10,
+    "session": true,
+    "financial_routes": true,
+    "reports_and_forecast": true,
+    "facts_unchanged": true
+  },
+  "repromotion": {
+    "version": "0.8.0-rc.1",
+    "health": true,
+    "assets": 10,
+    "session": true,
+    "financial_routes": true,
+    "reports_and_forecast": true,
+    "facts_unchanged": true
+  },
+  "artifact_excludes_secrets_and_tests": true,
+  "fingerprint": {
+    "economic_events": "2:c35a60a5e934247112ee19eea8f9a5f2",
+    "financial_commitments": "3:cad6cc14444cd79d762fca6262bff5f1",
+    "financial_realizations": "0:d41d8cd98f00b204e9800998ecf8427e",
+    "financial_movements": "1:67257d1394d7aba9396fab3bb01001dc",
+    "financial_installment_schedules": "1:6c187ae3ae9a7052def9d21ee071a9bd",
+    "financial_installment_items": "2:61fce9a0f79e948ef8fab1b8c5a289ca",
+    "data_import_batches": "1:066a6eb587332854ae02234fbd47862f",
+    "data_import_rows": "1:3e8b018a963661d555eb8281baa0fe55"
+  },
+  "state_directory": "/tmp/bacurim-web-stage-to7q7nca",
+  "production_deployed": false
+}
