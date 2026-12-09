@@ -4,9 +4,10 @@ import {
   useFinancialQuery,
 } from "@shared/financial/use-financial";
 import { formatDate } from "@shared/financial/values";
+import { Button } from "@shared/ui/button";
 import { PageContent } from "@shared/ui/page-content";
 import { useSearchParams } from "next/navigation";
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 
 import { DataQuality } from "./data-quality";
 import { ForecastSources } from "./forecast-sources";
@@ -35,12 +36,31 @@ function Content() {
     [api],
   );
   const state = useFinancialQuery(load);
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === "visible") void state.reload();
+    };
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [state.reload]);
+
   return (
     <PageContent
       title="Projeção financeira"
       breadcrumbs={[{ label: "Financeiro", href: base }, { label: "Projeção" }]}
       description="Expectativa dos próximos 12 períodos mensais, derivada dos fatos conhecidos. Projeção não é fluxo realizado nem garantia de recebimento."
     >
+      <Button
+        type="button"
+        onClick={state.reload}
+        disabled={state.status === "loading"}
+      >
+        Atualizar projeção
+      </Button>
       <QueryNotice state={state} reload={state.reload} />
       {state.status === "ready" && (
         <div className="space-y-6">
