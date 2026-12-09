@@ -16,4 +16,5 @@ export { MovementsPage } from "./components/movements-page";
 export { RealizationDetailPage } from "./components/realization-detail-page";
 export { RecurrencePage } from "./components/recurrence-page";
 export { RecurrencesPage } from "./components/recurrences-page";
+export { ResultPage } from "./components/result-page";
 export { TransferDetailPage } from "./components/transfer-detail-page";

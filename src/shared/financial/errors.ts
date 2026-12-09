@@ -1,6 +1,8 @@
 import { ApiError } from "@shared/http";
 
 const conflictMessages: Record<string, string> = {
+  "report.future_period":
+    "Este período é inteiramente futuro. Consulte a projeção financeira ou escolha um período já iniciado.",
   "import.concurrent_update":
     "O lote mudou durante a revisão. Recarregue para trabalhar sobre a versão atual.",
   "import.idempotency_conflict":
