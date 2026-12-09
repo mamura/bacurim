@@ -1,5 +1,6 @@
 export { AccountsPage } from "./components/accounts-page";
 export { CashPage } from "./components/cash-page";
+export { CashReportPage } from "./components/cash-report-page";
 export { CategoriesPage } from "./components/categories-page";
 export { CommitmentDetailPage } from "./components/commitment-detail-page";
 export { CommitmentsPage } from "./components/commitments-page";

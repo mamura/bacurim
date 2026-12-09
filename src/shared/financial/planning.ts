@@ -121,7 +121,13 @@ export interface CashReport {
   opening_adjustments: string | null;
   unknown_initial_accounts: string[];
   unknown_final_accounts: string[];
-  accounts: { public_id: string; name: string; status: string }[];
+  accounts: {
+    public_id: string;
+    name: string;
+    status: string;
+    initial_balance: string | null;
+    closing_balance: string | null;
+  }[];
   quality: Quality;
 }
 export interface ForecastMonth {
