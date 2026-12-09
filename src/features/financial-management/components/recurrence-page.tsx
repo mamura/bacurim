@@ -11,6 +11,7 @@ import { useCallback } from "react";
 import { QueryNotice } from "./query-notice";
 import { RecurrenceActions } from "./recurrence-actions";
 import { frequencyLabels } from "./recurrences-page";
+import { ReportReturn } from "./report-return";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 export function RecurrencePage({ id }: { id: string }) {
   return (
@@ -45,6 +46,7 @@ function Content({ id }: { id: string }) {
       <QueryNotice state={state} reload={state.reload} />
       {state.status === "ready" && (
         <div className="space-y-4">
+          <ReportReturn />
           <RecurrenceActions
             key={state.data.rule.version}
             rule={state.data.rule}

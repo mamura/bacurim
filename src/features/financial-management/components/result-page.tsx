@@ -5,9 +5,11 @@ import { PageContent } from "@shared/ui/page-content";
 import { useCallback } from "react";
 
 import { useReportFilters } from "../hooks/use-report-filters";
+import { AmountChart } from "./amount-chart";
 import { QueryNotice } from "./query-notice";
 import { ReportControls } from "./report-controls";
 import { Metrics, PeriodLabel } from "./report-presentation";
+import { ReportSources } from "./report-sources";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 export function ResultPage() {
   return (
@@ -55,6 +57,14 @@ function Content() {
                 "Resultado econômico": state.data.result,
               }}
             />
+            <AmountChart
+              title="Composição do resultado por categoria"
+              items={state.data.composition.map((c) => ({
+                label: c.category_name + " — " + c.nature,
+                value: c.result_contribution,
+              }))}
+            />
+            <ReportSources key={key} mode="result" query={query} />
             {state.data.owner_view && (
               <section className="space-y-3">
                 <h2 className="heading-md">Empresa e proprietário</h2>

@@ -32,5 +32,5 @@ export function useReportFilters() {
         next.set(name, String(value));
     router.replace(pathname + (next.size ? "?" + next : ""), { scroll: false });
   };
-  return { query, key, update };
+  return { query, key: JSON.stringify(query), update };
 }

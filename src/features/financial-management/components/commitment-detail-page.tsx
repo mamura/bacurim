@@ -36,6 +36,7 @@ import { useCallback } from "react";
 import { CommitmentCorrections } from "./commitment-corrections";
 import { LifecycleHistory } from "./lifecycle-history";
 import { RealizationAction } from "./realization-action";
+import { ReportReturn } from "./report-return";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 
 interface CommitmentDetailPageProps {
@@ -137,6 +138,7 @@ function DetailContent({ id }: CommitmentDetailPageProps) {
 
               <CardContent>
                 <div className="space-y-4">
+                  <ReportReturn />
                   <Skeleton className="h-5 w-3/4" />
 
                   <Skeleton className="h-4 w-1/3" />

@@ -94,6 +94,8 @@ export interface ResultReport {
   composition: {
     category_public_id: string;
     category_name: string;
+    result_contribution: string;
+    source_count: number;
     nature: string;
     amount: string;
   }[];

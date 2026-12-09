@@ -34,6 +34,7 @@ import { CommitmentTable } from "./commitment-table";
 import { InstallmentConfigurator } from "./installment-configurator";
 import { LifecycleAction } from "./lifecycle-action";
 import { LifecycleHistory } from "./lifecycle-history";
+import { ReportReturn } from "./report-return";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 
 interface EventDetailPageProps {
@@ -200,6 +201,7 @@ function DetailContent({ id }: EventDetailPageProps) {
         </Card>
       ) : (
         <div className="space-y-4">
+          <ReportReturn />
           <InstallmentConfigurator
             key={state.data.event.version}
             event={state.data.event}

@@ -14,6 +14,7 @@ import { useCallback } from "react";
 
 import { LifecycleAction } from "./lifecycle-action";
 import { movementLabels } from "./movements-page";
+import { ReportReturn } from "./report-return";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 export function MovementDetailPage({ id }: { id: string }) {
   return (
@@ -66,6 +67,7 @@ function Content({ id }: { id: string }) {
       ) : (
         <Card>
           <CardContent className="space-y-4">
+            <ReportReturn />
             {state.data.realization && !state.data.realization.reversed && (
               <LifecycleAction
                 label="Estornar movimento"
