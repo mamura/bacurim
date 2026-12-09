@@ -8,6 +8,7 @@ import { PageContent } from "@shared/ui/page-content";
 import { useCallback } from "react";
 
 import { DataQuality } from "./data-quality";
+import { ForecastVisualization } from "./forecast-visualization";
 import { QueryNotice } from "./query-notice";
 import { maybeMoney, Metrics } from "./report-presentation";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
@@ -80,13 +81,7 @@ function Content() {
               ))}
             </ul>
           </section>
-          <ol className="space-y-2">
-            {state.data.forecast.months.map((m) => (
-              <li key={m.month}>
-                {m.month}: {formatDate(m.from)} a {formatDate(m.through)}
-              </li>
-            ))}
-          </ol>
+          <ForecastVisualization forecast={state.data.forecast} />
         </div>
       )}
     </PageContent>
