@@ -1,9 +1,14 @@
 "use client";
-import { useFinancialQuery } from "@shared/financial/use-financial";
+import {
+  allAccounts,
+  allCategories,
+  useFinancialQuery,
+} from "@shared/financial/use-financial";
 import { PageContent } from "@shared/ui/page-content";
 import { Pagination } from "@shared/ui/pagination";
 import { useCallback, useState } from "react";
 
+import { ImportMappingEditor } from "./import-mapping";
 import { QueryNotice } from "./query-notice";
 import { FinancialWorkspace, useWorkspace } from "./workspace";
 export function ImportBatchPage({ id }: { id: string }) {
@@ -24,6 +29,8 @@ function Content({ id }: { id: string }) {
         {},
         signal,
       ),
+      categories: await allCategories(api, signal),
+      accounts: await allAccounts(api, signal),
       rows: await api.planning.list(
         "row",
         "imports/" + encodeURIComponent(id) + "/rows",
@@ -46,6 +53,14 @@ function Content({ id }: { id: string }) {
       <QueryNotice state={state} reload={state.reload} />
       {state.status === "ready" && (
         <div className="space-y-4">
+          <ImportMappingEditor
+            key={state.data.batch.version}
+            batch={state.data.batch}
+            rows={state.data.rows.data}
+            categories={state.data.categories}
+            accounts={state.data.accounts}
+            reload={state.reload}
+          />
           <h2 className="heading-md">{state.data.batch.filename}</h2>
           <p>
             Versão {state.data.batch.version} · Estado:{" "}
