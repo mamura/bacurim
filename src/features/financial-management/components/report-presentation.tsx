@@ -4,8 +4,10 @@ export const maybeMoney = (value: string | null | undefined) =>
   value === null || value === undefined ? "Indisponível" : formatMoney(value);
 export function Metrics({
   items,
+  describedBy,
 }: {
   items: Record<string, string | null | undefined>;
+  describedBy?: string;
 }) {
   return (
     <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -14,6 +16,7 @@ export function Metrics({
           key={label}
           role="group"
           aria-label={label}
+          aria-describedby={describedBy}
           className="rounded border border-border bg-surface p-4"
         >
           <dt className="text-sm">{label} (BRL)</dt>

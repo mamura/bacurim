@@ -8,6 +8,7 @@ import { useCallback } from "react";
 
 import { useReportFilters } from "../hooks/use-report-filters";
 import { AmountChart } from "./amount-chart";
+import { DataQuality } from "./data-quality";
 import { QueryNotice } from "./query-notice";
 import { ReportControls } from "./report-controls";
 import { maybeMoney, Metrics, PeriodLabel } from "./report-presentation";
@@ -47,11 +48,17 @@ function Content() {
       {state.status === "ready" &&
         (state.data ? (
           <div className="space-y-6">
+            <DataQuality
+              id="report-quality"
+              quality={state.data.quality}
+              label="caixa"
+            />
             <PeriodLabel
               period={state.data.period}
               reference={state.data.reference_date}
             />
             <Metrics
+              describedBy="report-quality"
               items={{
                 "Saldo inicial": state.data.initial_balance,
                 "Entradas externas": state.data.external_inflows,

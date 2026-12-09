@@ -6,6 +6,7 @@ import { useCallback } from "react";
 
 import { useReportFilters } from "../hooks/use-report-filters";
 import { AmountChart } from "./amount-chart";
+import { DataQuality } from "./data-quality";
 import { QueryNotice } from "./query-notice";
 import { ReportControls } from "./report-controls";
 import { Metrics, PeriodLabel } from "./report-presentation";
@@ -45,11 +46,17 @@ function Content() {
       {state.status === "ready" &&
         (state.data ? (
           <div className="space-y-6">
+            <DataQuality
+              id="report-quality"
+              quality={state.data.quality}
+              label="resultado"
+            />
             <PeriodLabel
               period={state.data.period}
               reference={state.data.reference_date}
             />
             <Metrics
+              describedBy="report-quality"
               items={{
                 Receitas: state.data.income,
                 Custos: state.data.cost,
@@ -74,6 +81,7 @@ function Content() {
                   não representa saldo bancário nem lucro distribuível.
                 </p>
                 <Metrics
+                  describedBy="report-quality"
                   items={{
                     "Retiradas líquidas por caixa":
                       state.data.owner_view.owner_distributions_cash,
