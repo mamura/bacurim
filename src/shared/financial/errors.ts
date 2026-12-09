@@ -1,6 +1,21 @@
 import { ApiError } from "@shared/http";
 
 const conflictMessages: Record<string, string> = {
+  "import.concurrent_update":
+    "O lote mudou durante a revisão. Recarregue para trabalhar sobre a versão atual.",
+  "import.idempotency_conflict":
+    "Esta chave já identifica outra decisão de importação. Confira o lote antes de uma nova operação.",
+  "import.confirmed_row":
+    "Esta linha já criou fatos financeiros e não pode ser reeditada ou remapeada.",
+  "import.invalid_file":
+    "Arquivo inválido. Use CSV UTF-8 ou XLSX com valores, sem fórmulas, de até 512 KiB e 1000 registros.",
+  "import.mapping_required":
+    "Salve o mapeamento e revise a prévia antes de confirmar.",
+  "financial.installment_history":
+    "Este evento já tem parcelamento ou histórico protegido. Recarregue e consulte as parcelas existentes.",
+  "financial.recurrence_terminated":
+    "A regra está encerrada e preserva as ocorrências anteriores.",
+
   "financial.balance_exceeded":
     "O valor excede o pendente atual. Recarregue o compromisso e revise o valor.",
   "financial.commitment_cancelled":

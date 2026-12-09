@@ -8,6 +8,8 @@ import { ApiError } from "@shared/http";
 import { PageContent } from "@shared/ui/page-content";
 import { useCallback } from "react";
 
+import { importStatusLabels } from "../model/import-fields";
+import { ImportConfirmation } from "./import-confirmation";
 import { ImportMappingEditor } from "./import-mapping";
 import { ImportPreview } from "./import-preview";
 import { QueryNotice } from "./query-notice";
@@ -92,7 +94,8 @@ function Content({ id }: { id: string }) {
           <h2 className="heading-md">{state.data.batch.filename}</h2>
           <p>
             Versão {state.data.batch.version} · Estado:{" "}
-            {state.data.batch.status}
+            {importStatusLabels[state.data.batch.status] ??
+              state.data.batch.status}
           </p>
           <p>Colunas: {state.data.batch.columns.join(", ")}</p>
           <p>
@@ -100,6 +103,13 @@ function Content({ id }: { id: string }) {
             {Object.values(state.data.batch.counts).reduce((a, b) => a + b, 0)}.
             Revisar não cria lançamentos.
           </p>
+          {state.data.batch.mapping && (
+            <ImportConfirmation
+              batch={state.data.batch}
+              rows={state.data.rows}
+              reload={state.reload}
+            />
+          )}
           <ImportPreview
             batch={state.data.batch}
             rows={state.data.rows}

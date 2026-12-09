@@ -194,7 +194,7 @@ export function LifecycleAction({
                 <FormField
                   key={f.name}
                   label={f.label}
-                  required
+                  required={f.required !== false}
                   error={errors[f.name]}
                 >
                   {(props) =>
