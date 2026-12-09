@@ -49,10 +49,13 @@ export function createHttpClient(config: HttpClientConfig): HttpClient {
       new Headers(config.headers).forEach((value, key) =>
         headers.set(key, value),
       );
-      let body: string | undefined;
+      let body: BodyInit | undefined;
       if (options.body !== undefined) {
         try {
-          body = JSON.stringify(options.body);
+          body =
+            options.body instanceof FormData
+              ? options.body
+              : JSON.stringify(options.body);
         } catch {
           throw new ApiError("configuration");
         }
@@ -78,7 +81,9 @@ export function createHttpClient(config: HttpClientConfig): HttpClient {
         new Headers(options.headers).forEach((value, key) =>
           headers.set(key, value),
         );
-        if (body !== undefined) headers.set("Content-Type", "application/json");
+        if (typeof body === "string")
+          headers.set("Content-Type", "application/json");
+        else if (body instanceof FormData) headers.delete("Content-Type");
         requestId =
           safeRequestId(headers.get("X-Request-ID")) ?? createRequestId();
         if (config.sendRequestId !== false)

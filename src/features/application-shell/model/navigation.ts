@@ -99,6 +99,14 @@ export const applicationNavigation: readonly ApplicationNavigationItem[] = [
         permission: "financial.read",
       },
       {
+        id: "financial-imports",
+        type: "link",
+        label: "Importação",
+        suffix: "/financial/imports",
+        match: "prefix",
+        permission: "financial.read",
+      },
+      {
         id: "financial-recurrences",
         type: "link",
         label: "Recorrências",

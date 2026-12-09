@@ -8,6 +8,8 @@ export { EventEditPage } from "./components/event-edit-page";
 export { EventRegistrationPage } from "./components/event-registration-page";
 export { EventsPage } from "./components/events-page";
 export { FinancialHome } from "./components/financial-home";
+export { ImportBatchPage } from "./components/import-batch-page";
+export { ImportUploadPage } from "./components/import-upload-page";
 export { InstallmentPage } from "./components/installment-page";
 export { MovementDetailPage } from "./components/movement-detail-page";
 export { MovementsPage } from "./components/movements-page";
