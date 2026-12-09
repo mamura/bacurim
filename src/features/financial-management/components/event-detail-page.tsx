@@ -411,7 +411,11 @@ function DetailContent({ id }: EventDetailPageProps) {
                   <dt className="body-sm text-text-secondary">Origem</dt>
 
                   <dd className="font-medium text-text-primary">
-                    Registro manual
+                    {state.data.event.origin === "manual"
+                      ? "Registro manual"
+                      : state.data.event.origin === "import"
+                        ? "Importação"
+                        : "Recorrência"}
                   </dd>
                 </div>
 

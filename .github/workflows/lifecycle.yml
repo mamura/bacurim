@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           repository: mamura/bacurim-api
-          ref: fe42dbff4ff8a114c5cc1654f1ffc00b13a61f9c
+          ref: 4c4358ec9c8f157853d36c2ad7bf0eecde4572d6
           path: .e2e-api
           persist-credentials: false
       - name: Set up Node
