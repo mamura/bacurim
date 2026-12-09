@@ -36,9 +36,10 @@ function Content() {
     [api],
   );
   const state = useFinancialQuery(load);
+  const reload = state.reload;
   useEffect(() => {
     const refresh = () => {
-      if (document.visibilityState === "visible") void state.reload();
+      if (document.visibilityState === "visible") void reload();
     };
     window.addEventListener("focus", refresh);
     document.addEventListener("visibilitychange", refresh);
@@ -46,7 +47,7 @@ function Content() {
       window.removeEventListener("focus", refresh);
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, [state.reload]);
+  }, [reload]);
 
   return (
     <PageContent
